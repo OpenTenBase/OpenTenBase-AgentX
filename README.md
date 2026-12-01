@@ -1,6 +1,6 @@
 # OpenTenBase AgentX introduction website / 产品介绍网站
 
-Standalone bilingual static website for OpenTenBase AgentX v5.0.5. It covers
+Standalone bilingual static website for OpenTenBase AgentX v5.0.6. It covers
 product positioning, core capabilities, external enrollment and managed work,
 deployment, official GitHub repository links and explicit boundaries.
 There is no product demo, private configuration, account login or analytics.

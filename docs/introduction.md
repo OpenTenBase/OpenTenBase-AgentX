@@ -1,4 +1,4 @@
-# OpenTenBase AgentX v5.0.5
+# OpenTenBase AgentX v5.0.6
 
 [简体中文](../README_zh.md)
 
@@ -34,14 +34,14 @@ runtimes must adopt organizational policy in their trusted configuration.
 Start with [managed-work protocol](managed-agent-work.md) and root `SKILL.md`;
 these client duties do not imply control of arbitrary off-platform processes.
 
-v5.0.5 improves management-channel stream handling, separates retrieval
+v5.0.6 improves management-channel stream handling, separates retrieval
 scores from evidence sufficiency, and checks bounded citation/expression rules
 before publishing shared answers. These checks do not provide a calibrated
 correctness probability or verify every claim. Knowledge/Memory pages use
 independent bounded loading; Portal policy and Agent asset navigation are
 aligned, including ordinary-HTTP request identifiers. Configured source intake
 and incident-report drafts still require independent review and promotion.
-See [release notes](../RELEASE_NOTES_v5.0.5.md) and
+See [release notes](../RELEASE_NOTES_v5.0.6.md) and
 [answer quality](answer-quality.md) for the verified boundaries.
 
 ## Install and initialize
@@ -60,7 +60,7 @@ archive, including `vendor/`. Work from its root:
    view is required.
 4. Store the initial password in a current-user-owned regular file, mode `0600`
    or stricter. Run `bash scripts/install_platform.sh initialize --database pg
-   --edition community --version 5.0.5 --config /absolute/path/config.json
+   --edition community --version 5.0.6 --config /absolute/path/config.json
    --admin-password-file /absolute/path/admin.password`. Keep the parameters
    `pg` and `community`. The initial password must be at least 12 characters.
 5. Run `./start_web_server.sh start`. Dashboard: `/app/`; Portal: `/portal`.
@@ -94,13 +94,14 @@ upgrade, verification and private recovery state.
 - [Architecture](architecture.md) and [API reference](api-reference.md)
 - [Agent extensions](agent-extensions.md) and [DB4A2A](db4a2a.md)
 - [Continuity operations](continuity-operations.md)
+- [Task lineage and reviewed branch merges](property-graph-lineage.md)
 - [Memory evidence, working notes and retrospectives](memory-working-notes.md)
 - [Agent assets, context budgets and source synchronization](agent-context-assets.md)
 - [Shared answers and final-answer evaluation](answer-quality.md)
 - [Security](security.md) and [release verification](release-signing.md)
 - [Native Agent offboarding and account-status prerequisites](native-identity.md)
 - [Source IP access and local recovery](source-ip-access.md)
-- [Release notes](../RELEASE_NOTES_v5.0.5.md)
+- [Release notes](../RELEASE_NOTES_v5.0.6.md)
 
 Model features are verified per provider and model. Controlled integrations keep
 their authorization, isolation, bounded execution and database audit checks.

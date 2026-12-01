@@ -1,10 +1,13 @@
-# Migration guide v5.0.5
+# Migration guide v5.0.6
 
 > Installed product: **OpenTenBase AgentX**; supported backends: **pg**; edition: **Community**; license: **Apache-2.0**. Other backends and Enterprise-only capabilities discussed below describe differences; they do not extend this package's scope.
 
 [简体中文](migration_zh.md)
 
 ## Current contract
+
+For v5.0.6, the PostgreSQL deployment chain ends at migration 123.
+Historical v5.0.5 migrations remain part of the predecessor chain.
 
 OpenTenBase AgentX supports **PostgreSQL**. Its generated baseline manifest and
 checksums define the ordered deployment contract. Product identity changes do
@@ -26,9 +29,13 @@ v5.0.4 adds STATUSPAGE Source kind migration 119 and prerequisite 120, which
 repairs only the exact supported historical Source constraints before unchanged
 119 executes. v5.0.5 appends `121_v5_0_5_pg_context_self_read.sql`, restoring
 ACTIVE Agents' own-context reads through their registered native identity.
-The current PostgreSQL terminal is **121**. Verify own/other/forged/write
-controls; no shared-context or write grant is added. Use `--from-version 5.0.4`
-for the current upgrade. Preserve native backups, historical SQL and checksums.
+The current PostgreSQL terminal is **123**. Migration 122 stores department
+leader visibility, and 123 adds context-merge and task-lineage records. Verify
+121's own, other, forged and write controls and the actual 122/123 objects.
+Select `--from-version 5.0.5` for the v5.0.5 upgrade or
+`--from-version 5.0.6` for the same-version update. The tool verifies
+predecessor objects and digests before applying missing steps. Preserve native
+backups and historical checksums.
 
 The package's sole PostgreSQL baseline is `scripts/deploy/baseline_v*.json`.
 Use its PostgreSQL SQL, driver and `config.example.json`. A shared version number
@@ -75,17 +82,15 @@ Use the installed package's Python environment and work from its root:
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.0.5 \
-  --from-version 5.0.4 \
+  --database pg --edition community --version 5.0.6 \
+  --from-version 5.0.5 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
 
-For the v5.0.4 to v5.0.5 transition, `--from-version 5.0.4` checks the actual
-predecessor objects and APPLIED checksums before any new migration. PostgreSQL
-then applies 121; the other supported backends retain terminal 119. Use the
-matching historical package for each earlier transition; this command does not
-support skipping releases. A resumed upgrade retains the declared
+The installer checks actual predecessor objects and APPLIED checksums before
+applying any migrations required by the selected transition. Use the matching
+historical package for each earlier transition. A resumed upgrade retains the declared
 predecessor in its original journal; an older undeclared journal cannot be
 relabelled as a checked transition. Do not use this argument for initialization
 or another version transition.
@@ -156,10 +161,10 @@ checksum, skip a failed fragment or assume an interrupted statement committed.
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.0.5 \
+  --database pg --edition community --version 5.0.6 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.0.5 \
+  --database pg --edition community --version 5.0.6 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -173,7 +178,7 @@ verified, stop and use the database's documented recovery procedure.
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.5 \
+  --database pg --edition community --version 5.0.6 \
   --config /absolute/path/config.json
 ```
 

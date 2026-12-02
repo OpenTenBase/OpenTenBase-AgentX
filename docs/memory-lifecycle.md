@@ -53,8 +53,7 @@ successor Version.
 Source, summary, migration, use, outcome, scope, and temporal relations are
 recorded as relational facts. Similarity, overlap, replacement, conflict, and
 promotion store method, evidence, confidence, and review state. Traversal,
-degree, candidates, and chain size are bounded. Oracle and YashanDB native
-Property Graph and PostgreSQL AGE are rebuildable projections; the relational
+degree, candidates, and chain size are bounded. PostgreSQL AGE graphs are rebuildable projections; the relational
 fallback remains authoritative and works while a projection is delayed.
 
 Memory Jobs use database records, bounded Job Items, leases, fencing tokens,
@@ -81,7 +80,7 @@ explicit `RISK_CONTINUE` boundary and never silently extends validity.
 
 Projection events use a separate database Outbox with conditional claims,
 leases, fencing, delayed retry, backlog metrics, and bounded rebuild requests.
-Oracle/YashanDB native Property Graph and PostgreSQL AGE workers may consume
+PostgreSQL AGE workers may consume
 that Outbox, but their projections are caches only: relational facts remain the
 authorization and correctness source and are used when projection work lags or
 is unavailable.

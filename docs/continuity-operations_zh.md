@@ -9,7 +9,7 @@ Dashboard 与 Portal 共用的诊断面板展示来源能力及实际取得的�
 ## Skill 安装与协作式运行切换
 
 Linux Agent 如明确使用受管执行包装器，可运行：
-`python scripts/tools/skill_runtime.py --root <专用私有运行目录> --public-key-file <运维固定公钥文件> sync --upgrade-id <已分配升级标识> --database <oracle|pg|yashandb> --edition <community|enterprise>`。
+`python scripts/tools/skill_runtime.py --root <专用私有运行目录> --public-key-file <运维固定公钥文件> sync --upgrade-id <已分配升级标识> --database pg --edition community`。
 通过 Agent 私有环境配置 `CX_AGENT_GATEWAY_URL`（以 `/api/agent-gateway` 为基础路径）、`AI_AGENT_ID`、`CX_AGENT_INSTANCE_ID`、`CX_AGENT_ACCESS_TOKEN`。公钥是独立受信的 URL-safe Base64 Ed25519 公钥，不从下载包中获取。
 
 客户端下载指定接收者的签名包，验证全部内容后，在专用私有目录安装普通文件，并在切换前重新检查服务端当前信任。接收确认与激活确认分开执行。存在活动的受管执行时返回 `RUNTIME_BUSY`，应等执行结束后重试。活动指针原子替换，只会指向完整安装；旧版本保留，不自动清理或回滚。最终确认失败时返回 `LOCAL_ACTIVE_SERVER_ACK_PENDING`，重复同一同步命令即可按本地精确版本与服务端协调。
@@ -44,7 +44,7 @@ HTTP 使用各入口相同前缀下的 `POST .../context/native-sources`，提�
 
 迁移 94 新增不可变的 `CX_WORK_HANDOFF_POLICIES` 关系表，连续性实体表总数增至 46 张。请同时保留该迁移的 SQL 和结构清单。每个工作修订都有对应策略，已有历史修订回填为单接收者串行策略。只有迁移 94 的精确校验和与 APPLIED 记录均验证通过，迁移 86 才采用后继清单校验已移除的串行唯一约束。
 
-如果已记账的迁移 94 执行中断，部署程序会先恢复该精确迁移，再检查旧约束；前提是迁移 85 至 93 均有匹配校验和的 APPLIED 记录（92 仅用于 YashanDB）。恢复后仍重新验证完整迁移链。脚本发生变化或前置步骤不完整时，恢复会被阻止。策略回填后不能继续运行旧版连续性写入程序，因为旧程序不会为新工作修订写入策略。切换运行服务时，需要先排空这类写入，并在启用替换服务前检查策略覆盖完整性。
+如果已记账的迁移 94 执行中断，部署程序会先恢复该精确迁移，再检查旧约束；前提是迁移 85 至 91 及 93 均有匹配校验和的 APPLIED 记录。恢复后仍重新验证完整迁移链。脚本发生变化或前置步骤不完整时，恢复会被阻止。策略回填后不能继续运行旧版连续性写入程序，因为旧程序不会为新工作修订写入策略。切换运行服务时，需要先排空这类写入，并在启用替换服务前检查策略覆盖完整性。
 
 Agent 数据库账号不能直接读写这些控制面实体表。请通过经过认证的 HTTP Gateway、MCP 工具或命令行操作。每次请求都会重新检查当前主体、安全域和资源权限；Gateway 同时检查实例租约、令牌范围、撤销状态和 fencing token。安全域恢复后，隔离期间撤销的凭据不会自动恢复。
 

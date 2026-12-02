@@ -36,7 +36,7 @@ Their license texts are shipped alongside the corresponding files.
 Bundled Python packages (under vendor/) retain their
 upstream licenses. The full list is available in requirements.txt;
 notable packages include:
-- oracledb, psycopg2, yaspy — database drivers (Apache 2.0 / LGPL / proprietary)
+- psycopg2 — PostgreSQL database driver (LGPL with a linking exception)
 - PyJWT — JSON Web Token implementation (MIT)
 - requests, urllib3 — HTTP client (Apache 2.0 / MIT)
 - PyYAML — YAML parser (MIT)

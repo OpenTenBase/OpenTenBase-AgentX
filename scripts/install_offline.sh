@@ -8,14 +8,14 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --database)
             if [[ $# -lt 2 || ${#DATABASE_ARGS[@]} -ne 0 ]]; then
-                echo "[ERROR] specify --database once: oracle, pg or yashandb" >&2
+                echo "[ERROR] specify --database pg once" >&2
                 exit 2
             fi
             DATABASE_ARGS=(--database "$2")
             shift 2
             ;;
         -h|--help)
-            echo "Usage: bash scripts/install_offline.sh [--database oracle|pg|yashandb]"
+            echo "Usage: bash scripts/install_offline.sh [--database pg]"
             echo "Selection must agree with CX_DATABASE_DIALECT and config.json."
             echo "Use a separate installation directory or CX_VENV_DIR for each backend."
             exit 0

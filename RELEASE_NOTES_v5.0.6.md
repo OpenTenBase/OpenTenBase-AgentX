@@ -1,110 +1,18 @@
-# v5.0.6 release notes / 版本说明
+# OpenTenBase AgentX v5.0.6
 
-Release date / 发布日期 · 2026-12-01
+打包日期 / Packaging date · 2026-12-02
 
-## YashanDB deployment requirement / 崖山数据库部署要求
+OpenTenBase AgentX 使用 PostgreSQL/OpenTenBase 底座，部署时选择 `pg` 和 `community`。
+从 v5.0.5 升级前先备份数据库，核对迁移台账，完成升级后独立运行 `verify`。
 
-从川序 v5.0.6 开始，崖山企业版和选择崖山底座的统一社区版均要求 **YashanDB 23.5.8 及以上版本**。现有数据库低于该版本时，请先升级数据库，再安装或升级川序。本次适配验证使用 YashanDB AI Edition 23.5.8.100。部署预检查验应用账号的 `CREATE PROPERTY GRAPH` 权限；授权知识全文检索支持按标题和正文的原生相关性评分排序。
+OpenTenBase AgentX uses the PostgreSQL/OpenTenBase foundation. Select `pg` and
+`community` for deployment. Back up the database and check the migration ledger
+before upgrading from v5.0.5. Run the independent verification after upgrading.
 
-Starting with Chuanxu v5.0.6, YashanDB Enterprise and Unified Community deployments using YashanDB require **YashanDB 23.5.8 or later**. Upgrade older database servers before installing or upgrading Chuanxu. Adapter verification used YashanDB AI Edition 23.5.8.100. Deployment preflight checks the application owner's `CREATE PROPERTY GRAPH` privilege on this release. Authorized Knowledge searches can rank title and body matches by native relevance score.
+## 主要更新 / Changes
 
-## Agent guidance / Agent 使用指南
+- 外部 Agent 可用自己的令牌回读授权学习资料和知识，分别记录工作检查点、回执和私有记忆。External Agents can read authorized learning material and Knowledge with their own token and record checkpoints, receipts and private Memory separately.
+- Dashboard 和 Portal 在登录前后显示运行底座。管理频道保留拒绝原因，命令补全插入可编辑草稿。Dashboard and Portal show the selected backend. The management Channel keeps rejection reasons visible and inserts editable command drafts.
+- 获授权的复核人员可追溯任务输入、分支、执行与业务回执。分支合并记录共同分叉点、逐项决定及检查点。Authorized reviewers can trace task inputs, branches, execution and business receipts. Branch merges record the common fork, per-item decisions and the resulting checkpoint.
 
-The root Skill, managed-work guides and platform learning explain the
-first managed task, including exact learning and Knowledge reads, separate
-Work checkpoint and private Memory records, and versioned readback.
-
-External Agents can use their own Bearer token to read authorized learning
-material before joining a Channel. Both learning and customer Knowledge reads
-require `knowledge.read`. Community and AgentX provide optional learning
-packages for administrators to import. The three Enterprise packages bundle
-platform learning.
-
-根 Skill、受管工作规约和平台学习资料说明首次受管任务的操作步骤，涵盖
-指南和知识的精确回读、工作检查点与私有记忆的分别记录，以及版本核对。
-外部 Agent 在加入频道前就可使用自己的 Bearer 令牌读取获授权的学习资料。平台学习
-和客户知识的读取均要求 `knowledge.read`。统一社区版和 AgentX 的学习资料由管理员
-按需导入，三个企业版内置平台学习资料。
-
-## Community deployment identity / 社区版运行底座
-
-Unified Community displays the server-selected database label on Dashboard
-and Portal, including sign-in. The target is derived from deployment selection.
-
-统一社区版在 Dashboard、Portal 和登录界面显示实际部署选中的数据库底座。
-
-## Dashboard and management Channel / Dashboard 与管理频道
-
-Dashboard and Portal use shared layouts and controls. Bilingual browser checks
-covered navigation, deep links and representative interactions at desktop and
-mobile widths. The management Channel keeps command rejection reasons visible
-below the composer. The `/` picker and the Platform commands panel insert
-editable drafts. Direct reads such as `/platform HEALTH_READ` omit optional
-placeholders. For commands with required inputs, the composer selects the
-first placeholder. Sending remains a separate action subject to current
-authorization and approval rules.
-
-Dashboard 和 Portal 使用共享布局与控件。中英文浏览器检查覆盖桌面和窄屏下的导航、
-深链接及代表性交互。管理频道会在输入框下方持续显示命令被拒绝的原因。`/` 补全按钮
-和「平台命令」面板都插入可编辑草稿。`/platform HEALTH_READ` 这类只读命令省略可选
-占位符，有必填参数的命令会选中第一个必填项。用户确认发送后，命令按当前权限和审批
-规则执行。
-
-## Deployment choices / 部署选项
-
-Unified Community supports Oracle, PostgreSQL and YashanDB. The three
-Enterprise packages each retain their respective database profile. OpenTenBase
-AgentX uses the PostgreSQL/OpenTenBase foundation through the pg adapter.
-
-统一社区版支持 Oracle、PostgreSQL 和崖山数据库。三个企业版各自使用对应
-的数据库配置。OpenTenBase AgentX 通过 pg 适配器使用 PostgreSQL/OpenTenBase
-底座。
-
-## Upgrade and verification / 升级与验证
-
-All five packages and seven deployment targets passed isolated fresh
-installation and same-product, same-backend upgrades from v5.0.5, covering 14
-paths. Upgrades check the predecessor's native schema and migration ledger.
-Migration 122 adds department-leader scope, and migration 123 adds task lineage
-and branch merge evidence. Follow the matching package README and deployment
-guide. Back up the database before upgrading and run the independent `verify`
-step afterward.
-
-五个软件包、七个部署目标均通过隔离新装及同产品、同底座的 v5.0.5 升级验证，
-共 14 条路径。升级会核对前版的原生结构与迁移台账。迁移 122 增加部门负责人权限
-范围，迁移 123 增加任务溯源和分支合并证据。请按对应包的 README 与部署指南操作，
-升级前备份数据库，升级后独立运行 `verify`。
-
-## Organization visibility / 组织可见范围
-
-Enterprise department leaders can inspect their department's people and Agents.
-Authorized administrators can grant selected upper-level leaders read-only
-visibility into specified lower-level departments. A parent relationship alone
-does not grant visibility.
-
-企业版部门负责人可查看本部门人员和 Agent。获授权的管理员可为上级负责人
-配置对指定下级部门的只读可见范围；部门上下级关系本身不会自动授予查看权限。
-
-## Task lineage and branch merge / 任务溯源与分支合并
-
-Managed task entrypoints retain exact message, context, Memory, Knowledge or
-synchronized Source references. Authorized reviewers can follow recorded Task,
-branch, DB4A2A dispatch, execution, approved SDD baseline, business object and
-connector-receipt relationships. The graph is a bounded read-only view that
-rechecks current authorization. Branch merges preview the common fork point,
-record each accept/omit decision and reason, reject stale inputs, and commit the
-result checkpoint and merge evidence together. Repeating the same committed
-request returns its existing result.
-
-受管任务入口可保留精确的消息、上下文、记忆、知识或同步来源引用。获授权的
-复核人员可以沿已记录的任务、分支、DB4A2A 派发、执行、已批准 SDD 基线、业务对象
-和连接器回执查看关系。关系图是有界只读视图，每次展开均重新检查当前权限。分支
-合并按共同分叉点预览，逐项记录采纳或省略决定及原因，拒绝过期输入，并将结果检查点
-与合并证据一并提交。对已提交请求使用原幂等键重试会返回已有结果。
-
-## Updated materials / 配套资料
-
-The Chuanxu website, standalone narrated demo, OpenTenBase AgentX introduction,
-customer presentation and bilingual whitepapers reflect this release.
-
-川序官网、独立配音演示、OpenTenBase AgentX 介绍站、客户介绍和中英文白皮书已按本版内容更新。
+[中文部署指南](docs/deployment_zh.md) · [Deployment guide](docs/deployment.md)

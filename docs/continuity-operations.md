@@ -94,8 +94,8 @@ the earlier manifests. Every Work revision has an exact policy; historical
 revisions default to serial capacity one. Migration 86 accepts only the
 checksum-verified, APPLIED migration-94 successor for the retired serial key.
 If a journaled migration-94 attempt is interrupted, deployment resumes that
-exact successor before verifying the old constraint, provided migrations 85–93
-have matching APPLIED checksums (92 is YashanDB-only). The entire chain is then
+exact successor before verifying the old constraint, provided migrations 85–91 and 93
+have matching APPLIED checksums. The entire chain is then
 verified again. A changed migration or incomplete prerequisite blocks recovery.
 Do not run an older continuity writer after the policy backfill: it cannot
 create policy rows for new Work revisions. Runtime cutover must drain those
@@ -104,7 +104,7 @@ writers and verify policy coverage before enabling the replacement.
 ## Cooperative Skill installation and switching
 
 For a Linux Agent that explicitly uses the managed turn wrapper, run
-`python scripts/tools/skill_runtime.py --root <private-runtime-dir> --public-key-file <operator-pinned-key> sync --upgrade-id <assigned-upgrade> --database <oracle|pg|yashandb> --edition <community|enterprise>`.
+`python scripts/tools/skill_runtime.py --root <private-runtime-dir> --public-key-file <operator-pinned-key> sync --upgrade-id <assigned-upgrade> --database pg --edition community`.
 Configure `CX_AGENT_GATEWAY_URL` with the `/api/agent-gateway` base path,
 `AI_AGENT_ID`, `CX_AGENT_INSTANCE_ID`, and `CX_AGENT_ACCESS_TOKEN` through the
 Agent's private environment. The public key is a separately trusted URL-safe

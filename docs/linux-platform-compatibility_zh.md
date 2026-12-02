@@ -18,7 +18,7 @@ Web/API 服务、数据库适配器、外部 Agent 网关、文档、
 
 - 具有 glibc 2.34 或更新版本的 x86_64 Linux；
 - Python 3.14 或更新版本以及该包的兼容离线依赖项；
-- 受支持的 Oracle、PostgreSQL 或 YashanDB 客户端路径；
+- 受支持的 PostgreSQL 客户端路径；
 - 适用于部署的系统服务、文件系统、TLS、防火墙和密钥存储控制。
 
 旧版 RHEL/OL 8 主机和 glibc 2.28 环境不受平台基线支持，

@@ -16,8 +16,7 @@ different projection; a displayed edge does not grant execution authority.
 The current product supports pg. Single-backend packages carry one
 adapter. The unified Community package selects one backend per process. The
 same runtime contract uses the selected database's transactions and constraints;
-vendor graph syntax stays in adapters. Oracle and YashanDB native property
-graphs and PostgreSQL AGE are rebuildable projections. Authorized relational
+vendor graph syntax stays in adapters. PostgreSQL AGE graphs are rebuildable projections. Authorized relational
 traversal remains usable without a current native projection. PostgreSQL
 historical text edge endpoints are compared as text, never blindly cast to
 BIGINT.

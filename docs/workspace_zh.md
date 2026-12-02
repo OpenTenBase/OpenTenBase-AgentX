@@ -15,9 +15,7 @@
 原生 Agent 登录仍受所选数据库的独立策略约束。工作区的 `SHARED` 或
 `ISOLATED` 元数据不会授予知识、记忆、频道、模型或其他主体的数据权限。
 
-PostgreSQL 使用原生 JSONB 和结构中定义的数据库生成数值标识；Oracle 和
-YashanDB 使用各自原生结构与适配器。Oracle 的 JSON 关系二元性视图属于该适配器
-的投影，不能当成三库通用写入接口，也不能把 Oracle JSON/SQL 语法直接复制到其他底座。
+PostgreSQL 使用原生 JSONB 和结构中定义的数据库生成数值标识。
 
 ## 工作区生命周期
 

@@ -6,7 +6,7 @@
 
 ## 产品与数据库边界
 
-交付注册表定义五个软件包、七个数据库验收目标。川序整合社区版包含 Oracle、PostgreSQL 和 YashanDB 适配器；OpenTenBase AgentX 是独立的 PostgreSQL 社区产品；三个川序企业版分别交付。本包支持 **pg**，采用 **Apache-2.0** 许可。
+OpenTenBase AgentX 是独立的 PostgreSQL 社区产品。本包支持 **pg**，采用 **Apache-2.0** 许可。
 
 共享业务服务只实现一次。进程在导入原生驱动前选择底座，并在整个生命周期内固定这一选择。缺失、冲突或不受支持的配置会在连接数据库前失败。更换底座需要准备独立目标并重启进程，不会自动迁移数据。产品清单决定界面、健康检查和内置知识中的产品身份；修改名称或环境变量不能启用企业专属代码。
 
@@ -18,12 +18,12 @@
 |---|---|---|
 | 身份 | 已认证主体与独立 Agent 身份 | 原生 End User、LOGIN 角色或数据库用户 |
 | 授权 | 当前范围、成员、授权和资源策略 | 数据库授权、行策略或受限来源投影 |
-| 检索 | 授权词法/向量候选与当前来源 | Oracle Text、PG 扩展或 YashanDB 对应能力 |
+| 检索 | 授权词法/向量候选与当前来源 | PostgreSQL 全文检索与 pgvector |
 | 属性图 | 实体保存事实，图只投影可见关系 | 原生图适配器与兼容 SQL |
 | 部署 | 校验和绑定的有序清单与部署后验证 | 底座 SQL、前置条件与原生驱动 |
 | 持久执行 | 任务/步骤、执行尝试、围栏租约与恢复核对 | 原子更新与并发行锁 |
 
-普通业务 Agent 不能在认证失败后回退到 Schema Owner。PostgreSQL 使用非超级用户控制面 Owner、强制 RLS 和专用 Agent 角色；Oracle 与 YashanDB 使用各自的原生身份及权限边界。详见[最小权限](minimum-privileges_zh.md)。
+普通业务 Agent 不能在认证失败后回退到 Schema Owner。PostgreSQL 使用非超级用户控制面 Owner、强制 RLS 和专用 Agent 角色。详见[最小权限](minimum-privileges_zh.md)。
 
 ## 人用户、Agent 与协作平面
 

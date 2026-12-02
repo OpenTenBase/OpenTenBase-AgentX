@@ -81,7 +81,7 @@ Only sanitized summaries and bounded logs belong in a support bundle:
   --manifest poc-evidence.json \
   --poc poc-evidence.json \
   --readiness poc-readiness.json \
-  --config /path/to/oracle-config.json \
+  --config /path/to/pg-config.json \
   --output support-bundle.zip \
   --manifest-output support-bundle.json
 ```

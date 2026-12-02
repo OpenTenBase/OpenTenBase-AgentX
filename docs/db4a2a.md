@@ -34,7 +34,7 @@ JSON digest format, not a mutable row counter. The digest is `sha256:` followed
 by SHA-256 of a typed canonical JSON tree encoded with ASCII escaping and no
 whitespace separators. Object keys are sorted; arrays preserve order. Numbers
 use exact decimal coefficient/exponent normalization, so 1 and 1.00 agree,
-without rounding native Oracle Decimal values to floats. Strings, booleans,
+without rounding native Decimal values to floats. Strings, booleans,
 nulls, numbers, arrays and objects have distinct tags; non-finite or non-JSON
 values are rejected. `context_snapshot()` is the reference encoder. Scope is
 `workspace:<workspace_id>`; source branch must match the context row. Creation
@@ -71,14 +71,12 @@ own database identity; an active Human must own the workspace or hold
 `agents.manage.all`, in addition to operation permission. The original sender
 is rechecked on branch retries. Seeing the receiver is not a context grant.
 
-Transactions lock participant principals, the canonical context and, on
-YashanDB, existing explicit context grants before independent identity reads.
+Transactions lock participant principals and the canonical context before independent identity reads.
 A share deletion racing an authorized locked operation waits for that operation;
 once deletion commits, subsequent branch retries are denied. This is bounded
 serialization, not cancellation of already committed branches or previously
 read data. Organization, delegation and native privilege changes still require
-separate concurrency validation. The current YashanDB context view does not
-prove isolation of legacy entity tables or definer-rights packages.
+separate concurrency validation.
 
 ## Expected benefit and boundary
 

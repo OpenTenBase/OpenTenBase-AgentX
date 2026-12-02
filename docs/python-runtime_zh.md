@@ -46,7 +46,7 @@ cx_run_python "$PYTHON_BIN" -m pytest scripts/tests/ -q
 
 最低 Python 版本与 Wheel 兼容性是两项检查。`cp314` 扩展 Wheel 对应 CPython 3.14；`abi3` 只有在稳定 ABI 允许时才可用于更高的小版本。`verify_deps.py` 检查当前解释器、全部已选依赖的必需 `Requires-Dist` 及平台条件，不能只确认直接依赖。可选 extras 不属于基础离线安装；未知条件按必需依赖处理，解释清楚前阻止验证。
 
-每个 Wheel 还检查文件名与 METADATA 是否一致、`Requires-Python`、操作系统和架构标签，以及 `dist-info/RECORD` 中的哈希和大小。当前 YashanDB 包包含 CPython 3.14 的 yaspy 原生模块；使用 Python 3.15+ 前须取得匹配驱动。
+每个 Wheel 还检查文件名与 METADATA 是否一致、`Requires-Python`、操作系统和架构标签，以及 `dist-info/RECORD` 中的哈希和大小。
 
 离线安装核对 glibc 下限。v4.4.11 及以后要求 glibc 2.34+，对应 RHEL/Oracle Linux 9.8+ 基线。发行包仅保留上游 `cryptography==49.0.0` 的 `manylinux_2_34` Wheel，不重新加入已退役的 RHEL 8 `manylinux_2_28` 兼容 Wheel。
 

@@ -67,8 +67,7 @@ backup, private configuration, encryption key, deployment journal and exact
 program archive. The operator confirms that boundary; a client flag does not
 verify the backup. See [migration](migration.md).
 
-Drain only the affected writer class. Oracle task migration retains resumable
-copy/check/cutover phases rather than imposing a platform-wide write outage.
+Drain only the affected writer class.
 On failure, preserve the journal, prior files and database recovery facts.
 Resume the verified plan or use the approved database restore procedure.
 

@@ -19,7 +19,7 @@ build, and database migration tools require:
 
 - x86_64 Linux with glibc 2.34 or newer;
 - Python 3.14 or newer and the package's compatible offline dependencies;
-- a supported Oracle, PostgreSQL, or YashanDB client path;
+- a supported PostgreSQL client path;
 - system service, filesystem, TLS, firewall, and secret-storage controls
   appropriate for the deployment.
 

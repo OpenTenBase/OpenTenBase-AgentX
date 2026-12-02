@@ -6,10 +6,7 @@
 
 ## Product and database boundary
 
-The delivery registry defines five packages and seven database acceptance targets.
-The unified Chuanxu Community package includes Oracle, PostgreSQL and YashanDB
-adapters. OpenTenBase AgentX is an independent PostgreSQL-only Community product.
-The three Chuanxu Enterprise packages remain database-specific. This package
+OpenTenBase AgentX is a PostgreSQL Community product. This package
 supports **pg** under **Apache-2.0**.
 
 Shared business services are implemented once. Configuration selects one backend
@@ -32,15 +29,14 @@ not a second authorization or execution model.
 |---|---|---|
 | Identity | Authenticated Principal and independent Agent identity | Native End User, LOGIN role or database user |
 | Authorization | Current scope, membership, grants and resource policy | Enforced grants, row policy or restricted source projection |
-| Search | Authorized lexical/vector candidates and current provenance | Oracle Text, PG extensions or YashanDB facilities |
+| Search | Authorized lexical/vector candidates and current provenance | PostgreSQL text search and pgvector |
 | Property graph | Database entities remain truth; graph is a filtered projection | Native graph adapter and compatible SQL |
 | Deployment | Checksum-bound ordered manifests and postflight | Backend SQL, prerequisites and native driver |
 | Durable execution | Task/Step, attempts, fenced leases and reconciliation | Atomic updates and concurrent row locking |
 
 Ordinary Business Agents never use the Schema Owner as a fallback. PostgreSQL
 uses non-superuser control-plane ownership with forced RLS and dedicated Agent
-roles. Oracle and YashanDB retain their own native identity and privilege
-boundaries. See [minimum privileges](minimum-privileges.md).
+roles. See [minimum privileges](minimum-privileges.md).
 
 ## Human, Agent and collaboration planes
 

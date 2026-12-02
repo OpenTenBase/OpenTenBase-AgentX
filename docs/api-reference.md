@@ -303,8 +303,7 @@ See [policy bodies, source evaluation and recovery](source-ip-access.md).
 
 The v5.0.2 runtime requires migrations106–109 in addition to the predecessor
 chain. PostgreSQL also requires migration110 for compatible native organization
-approval entity constraints. Verify the complete103–110 tail on PostgreSQL and
-103–109 on Oracle/YashanDB. Historical runtime packages do not mount these new capacity
+approval entity constraints. Verify the complete103–110 tail on PostgreSQL. Historical runtime packages do not mount these new capacity
 and processing routes. Route actions remain prerequisites; every operation
 also checks its original resource, credential and current policy.
 

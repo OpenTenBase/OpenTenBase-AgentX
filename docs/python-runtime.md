@@ -79,8 +79,6 @@ verification until it is understood.
 For every bundled wheel it also cross-checks the filename against `METADATA`,
 checks `Requires-Python`, rejects foreign operating-system or architecture
 tags, and validates the hashes and sizes recorded in `dist-info/RECORD`.
-The current YashanDB package contains a `yaspy` CPython 3.14 native module;
-Python 3.15+ requires a matching driver module before that edition can run.
 
 The offline installer also checks the host glibc floor. v4.4.11 and later
 require glibc 2.34 or newer, matching the RHEL 9.8+ (Oracle Linux 9.8+) baseline. Each release

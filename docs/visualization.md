@@ -115,7 +115,6 @@ returns 503 while unavailable. Compatibility handlers run in-process with the
 same authorization boundary; they do not start an independent server.
 
 Graph traversals use the selected adapter and current visibility policy.
-They must not advertise Oracle syntax as a requirement for every backend.
 A relationship edge is never a data grant.
 
 After login the shell reloads with current session/CSRF state. HTML and

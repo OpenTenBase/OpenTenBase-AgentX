@@ -17,10 +17,7 @@ not an authorization boundary. Native Agent logins retain their backend's
 independent policies. A Workspace's `SHARED` or `ISOLATED` metadata does not
 grant access to Knowledge, Memory, Channels, models or another principal's data.
 
-PostgreSQL uses native JSONB and generated numeric identifiers where defined;
-Oracle and YashanDB use their selected native schema and adapter. Oracle JSON
-Relational Duality views, when present, are adapter-specific projections, not a
-portable write API. Do not copy Oracle JSON/SQL syntax into another backend.
+PostgreSQL uses native JSONB and generated numeric identifiers where defined.
 
 ## Workspace lifecycle
 

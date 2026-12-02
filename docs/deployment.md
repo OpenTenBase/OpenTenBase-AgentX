@@ -77,8 +77,8 @@ chain extends migration 102 with `103_v5_0_1_memory_quality.sql`,
 its own structure manifest. Historical SQL and applied checksums keep their
 original identities.
 
-For v5.0.6, continue through 106–114, 117, 120, 119, 121, 122 and 123.
-The current PostgreSQL terminal is **123**. Apply prerequisite 120 before 119.
+For v5.0.6, continue through 106–114, 117, 120, 119, 121, 122, 123 and 124.
+The current PostgreSQL terminal is **124**. Apply prerequisite 120 before 119.
 Verify 121's native own-context reads and other/forged/write denials, 122's
 department visibility and 123's lineage objects, along with the complete
 historical chain. See [migration](migration.md) for the explicit upgrade

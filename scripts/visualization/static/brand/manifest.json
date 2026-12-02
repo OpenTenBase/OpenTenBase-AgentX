@@ -8,7 +8,7 @@
   "edition": "Community",
   "version": "5.0.6",
   "release_date": "2026-12-02",
-  "source_commit": "9cdbf34fbc1d17d19a68e6443600d8a80b13fbb0",
+  "source_commit": "240d8da741a4d7ff43febb515fa2e4fb6d08efa2",
   "assets": {
     "opentenbase-mark.png": "cd90ea85f265f23de2b00bedd0fe4bdcf77521e758c658ca046d3841c786460c"
   },

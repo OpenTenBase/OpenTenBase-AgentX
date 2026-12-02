@@ -2,6 +2,12 @@
 
 打包日期 / Packaging date · 2026-12-02
 
+管理员可在智能体业务权限中按工作区 ID、上下文 ID 和 Agent 授予或撤销共享上下文的显式读取权限。
+Administrators can grant or revoke explicit read access to one shared context for a selected Agent.
+
+权限管理员可在智能体业务权限中设置或重置 `ASSIGNED` 范围的 `workspaces.read`、`workspaces.write`、`agents.operate` 和 `graphs.read`。DB4A2A 拒绝无效引用或分支请求时返回 HTTP 400。
+Permission administrators can grant or reset assigned workspace read, workspace write, agent operation and Graph read permissions. Invalid DB4A2A references and branch requests return HTTP 400.
+
 OpenTenBase AgentX 使用 PostgreSQL/OpenTenBase 底座，部署时选择 `pg` 和 `community`。
 从 v5.0.5 升级前先备份数据库，核对迁移台账，完成升级后独立运行 `verify`。
 

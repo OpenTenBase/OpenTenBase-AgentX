@@ -1,6 +1,8 @@
 # OpenTenBase AgentX changelog
 
-## v5.0.6
+## v5.0.6 - 2026-12-02
+
+Fixed data-scope validation when creating a permission delegation.
 
 Updated the Agent onboarding Skill, authorized learning reads, private Memory
 guidance, task lineage and branch merge review. Dashboard and Portal display

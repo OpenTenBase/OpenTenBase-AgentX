@@ -7,8 +7,17 @@ Permission administrators can grant or reset assigned workspace read, workspace 
 
 Fixed data-scope validation when creating a permission delegation.
 
+Graph Run admission now supports selecting an authorized Security Domain when
+the current principal can start Runs in multiple Domains. Active A2A Runs can
+remain `working` while their `READY` Graph nodes await a registered Worker.
+Graph Run creation returns the persisted status when an idempotency key resolves
+to an existing Run.
+
 Updated the Agent onboarding Skill, authorized learning reads, private Memory
-guidance, task lineage and branch merge review. Dashboard and Portal display
+guidance, task lineage and branch merge review. Task reviewers with current
+access can inspect exact linked DB4A2A dispatch metadata, including sender,
+receiver, context reference and snapshot digest. Context content remains
+separately authorized. Dashboard and Portal display
 the selected PostgreSQL backend. Management Channel command drafts remain
 editable and rejected commands retain their explanation.
 

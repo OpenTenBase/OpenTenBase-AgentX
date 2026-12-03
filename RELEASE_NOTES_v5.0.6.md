@@ -2,6 +2,13 @@
 
 打包日期 / Packaging date · 2026-12-02
 
+发送 Agent 可用具有 `agents.operate` 范围的 Gateway 令牌派发 DB4A2A 引用，审计记录该 Agent。人工派发使用 Dashboard 会话和 CSRF 令牌。
+
+Agents can dispatch DB4A2A references with their own Gateway bearer scoped to `agents.operate`. The audit records the authenticated Agent. Human dispatch uses a Dashboard session and CSRF token.
+
+登记处理预算还需给发送方授予 `ASSIGNED` 范围的 `workspaces.read`、`workspaces.write` 和 `tasks.read` 业务权限。
+For processing-budget registration, grant the sender assigned `workspaces.read`, `workspaces.write` and `tasks.read` business permissions.
+
 管理员可在智能体业务权限中按工作区 ID、上下文 ID 和 Agent 授予或撤销共享上下文的显式读取权限。
 Administrators can grant or revoke explicit read access to one shared context for a selected Agent.
 

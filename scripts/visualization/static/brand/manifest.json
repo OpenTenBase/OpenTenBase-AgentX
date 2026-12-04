@@ -7,8 +7,8 @@
   "database": "PostgreSQL",
   "edition": "Community",
   "version": "5.0.6",
-  "release_date": "2026-12-02",
-  "source_commit": "ecc98ec5f2404b61b26a6924aae73b1758326933",
+  "release_date": "2026-12-04",
+  "source_commit": "39804da87f89f7ec1b4075110282aee96a9b28f3",
   "assets": {
     "opentenbase-mark.png": "cd90ea85f265f23de2b00bedd0fe4bdcf77521e758c658ca046d3841c786460c"
   },

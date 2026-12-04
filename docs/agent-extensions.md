@@ -8,7 +8,7 @@ This guide applies to both editions. Database entities retain identity,
 authorization, exact revisions, source lineage, attempts, leases and audit facts.
 An integration setting does not grant permissions. Install the complete additive
 migration chain for the exact package and verify deployment before starting new
-workers. For v5.0.6, PostgreSQL ends at migration 124. PostgreSQL
+workers. For v5.0.6, the deployment chain ends at migration 127. PostgreSQL
 applies 120 before 119 and verifies 121's own-context controls; all three
 verify 122's department visibility and 123's task-lineage structures in
 [migration](migration.md).

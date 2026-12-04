@@ -1,6 +1,8 @@
 # OpenTenBase AgentX changelog
 
-## v5.0.6 - 2026-12-02
+## v5.0.6 - 2026-12-03
+
+Agent 可用具有 `tasks.read` 和 `graphs.read` 的 Gateway Bearer 读取本人任务的属性图。Agents can query their own task lineage through `GET /api/gateway/lineage/TASK/{object_id}` within the instance security domain.
 
 权限管理员可在智能体业务权限中设置或重置 `ASSIGNED` 范围的 `workspaces.read`、`workspaces.write`、`agents.operate` 和 `graphs.read`。DB4A2A 拒绝无效引用或分支请求时返回 HTTP 400。
 Permission administrators can grant or reset assigned workspace read, workspace write, agent operation and Graph read permissions. Invalid DB4A2A references and branch requests return HTTP 400.

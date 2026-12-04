@@ -6,7 +6,9 @@
 
 ## Current contract
 
-For v5.0.6, the PostgreSQL deployment chain ends at migration 124.
+Run the same-version upgrade with `--from-version 5.0.6` before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
+
+For v5.0.6, the PostgreSQL deployment chain ends at migration 127. Migration 125 restores checkpoint-derived branch parents on same-version upgrades.
 Historical v5.0.5 migrations remain part of the predecessor chain.
 
 OpenTenBase AgentX supports **PostgreSQL**. Its generated baseline manifest and
@@ -29,7 +31,7 @@ v5.0.4 adds STATUSPAGE Source kind migration 119 and prerequisite 120, which
 repairs only the exact supported historical Source constraints before unchanged
 119 executes. v5.0.5 appends `121_v5_0_5_pg_context_self_read.sql`, restoring
 ACTIVE Agents' own-context reads through their registered native identity.
-The current PostgreSQL terminal is **124**. Migration 122 stores department
+The current PostgreSQL terminal is **127**. Migration 122 stores department
 leader visibility, and 123 adds context-merge and task-lineage records. Verify
 121's own, other, forged and write controls and the actual 122/123 objects.
 Select `--from-version 5.0.5` for the v5.0.5 upgrade or

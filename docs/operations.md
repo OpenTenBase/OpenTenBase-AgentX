@@ -99,7 +99,7 @@ postflight must all match; a terminal ledger row is insufficient. Older SQL
 filenames remain unchanged for journal/checksum continuity and do not authorize
 cross-product upgrades.
 
-For v5.0.6, verify the complete PostgreSQL chain through **124**, including
+For v5.0.6, verify the complete PostgreSQL chain through **127**, including
 120 before 119, 121's own-context reads, 122's department visibility and 123's
 lineage objects. Upgrade from v5.0.5 or update v5.0.6 with the predecessor
 selection described in [migration](migration.md).

@@ -2,17 +2,17 @@
 
 打包日期 / Packaging date · 2026-12-04
 
-已有安装请在启动新版服务前使用 `--from-version 5.0.6` 完成同版本升级。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。 工作区 SDK 交接可传入 `expected_session_id`（空工作区传 `None`）。响应丢失后可用原条件重试，前序会话已变更时请调用 `recover_workspace` 核对。Gateway 频道事件可用本页末条消息 ID 作为 `before` 继续读取。
+从 v5.0.5 升级前先备份 PostgreSQL 数据库。使用新包执行 `upgrade --from-version 5.0.5`，再用 `verify` 核对终点迁移 127。重启后，原 Agent 可读取自己的任务和步骤、查看已保存的步骤创建时间，并继续完成任务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。工作区 SDK 交接可传入 `expected_session_id`（空工作区传 `None`）。响应丢失后可用原条件重试，前序会话已变更时请调用 `recover_workspace` 核对。Gateway 频道事件可用本页末条消息 ID 作为 `before` 继续读取。
 
-Run the same-version upgrade with `--from-version 5.0.6` before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership. SDK callers can pass `expected_session_id` (use `None` for an empty workspace) and reconcile stale retries with `recover_workspace`. To continue paging Gateway channel events, pass the last message ID as `before`.
+Back up the v5.0.5 PostgreSQL database. Run `upgrade --from-version 5.0.5` with the new package and use `verify` to confirm migration 127. After restart, the original Agent can read its task and steps, see their stored step creation times and finish the work. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership. SDK callers can pass `expected_session_id` (use `None` for an empty workspace) and reconcile stale retries with `recover_workspace`. To continue paging Gateway channel events, pass the last message ID as `before`.
 
 工作区 SDK 在同一事务中完成交接。中断会回滚本次交接，并发交接按工作区顺序执行。创建委派时会拒绝已经到期的截止时间；含时区的时间按对应时刻生效，无时区的时间按数据库会话当地时间解释。
 
 Workspace SDK handoffs commit in one transaction. An interrupted handoff rolls back, and concurrent handoffs on one workspace execute in sequence. Delegation creation rejects elapsed deadlines. Timestamps with an offset identify an absolute instant; timestamps without an offset use the database session's local time.
 
-从检查点创建并行分支或交接分支时，分支树与属性图会指向该检查点所属的父分支。已有 v5.0.6 安装请执行同版本升级，迁移 125 会依据同一工作区的分叉检查点校正历史记录。
+从检查点创建并行分支或交接分支时，分支树与属性图会指向该检查点所属的父分支。迁移 125 会依据同一工作区的分叉检查点校正历史记录。
 
-Parallel and handoff branches now inherit their parent from the fork checkpoint. For existing v5.0.6 installations, run the same-version upgrade to apply migration 125 and reconcile historical parents from checkpoints in the same workspace.
+Parallel and handoff branches now inherit their parent from the fork checkpoint. Migration 125 reconciles historical parents from checkpoints in the same workspace.
 
 SDK 工作区交接从前序会话及其分支选择最近的可读上下文，避免引用并行分支中尚未合并的建议。上下文历史按数据库原始时间戳排序。
 

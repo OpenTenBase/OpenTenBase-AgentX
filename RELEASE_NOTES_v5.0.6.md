@@ -1,6 +1,6 @@
 # OpenTenBase AgentX v5.0.6
 
-打包日期 / Packaging date · 2026-12-04
+打包日期 / Packaging date · {{RELEASE_DATE}}
 
 从 v5.0.5 升级前先备份 PostgreSQL 数据库。使用新包执行 `upgrade --from-version 5.0.5`，再用 `verify` 核对终点迁移 127。重启后，原 Agent 可读取自己的任务和步骤、查看已保存的步骤创建时间，并继续完成任务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。工作区 SDK 交接可传入 `expected_session_id`（空工作区传 `None`）。响应丢失后可用原条件重试，前序会话已变更时请调用 `recover_workspace` 核对。Gateway 频道事件可用本页末条消息 ID 作为 `before` 继续读取。
 
@@ -92,12 +92,26 @@ OpenTenBase AgentX uses the PostgreSQL/OpenTenBase foundation. Select `pg` and
 `community` for deployment. Back up the database and check the migration ledger
 before upgrading from v5.0.5. Run the independent verification after upgrading.
 
-## 主要更新 / Changes
+## 缺陷修复与稳定性改进 / Defect fixes and reliability
 
-- 修复权限委派数据范围校验导致的 HTTP 503。Permission delegation now validates the requested data scope correctly.
+- 修复权限委派数据范围校验导致的 HTTP 503。无效 DB4A2A 引用或分支请求返回 HTTP 400。
+- 修复工作区交接回滚、前序会话检查、并发检查点回读、分支父级关联、历史排序和重复恢复行为。
+- 修复任务溯源查询窗口被不可读记录占用、循环实体重复结果、知识撤权未及时作用于已有令牌，以及数据库恢复后的 Agent 登录冲突。
+- Graph 节点状态绑定具体运行，并在 Worker 领取就绪节点前保持准确的 A2A 状态。
+- 修复兼容 Dashboard 表单提交，并为 Agent 活动提供分页与失败重试。
+
+- Fixed HTTP 503 during permission-delegation data-scope validation. Invalid DB4A2A references or branch requests return HTTP 400.
+- Fixed workspace-handoff rollback, predecessor-session checks, concurrent checkpoint readback, branch-parent links, history ordering, and repeated-resume behavior.
+- Fixed unreadable records consuming task-lineage query windows, duplicate results in cyclic entity traversal, Knowledge revocation for existing tokens, and Agent login conflicts after database restoration.
+- Graph node state is bound to a specific run, and A2A status remains accurate while ready nodes await a Worker.
+- Fixed legacy Dashboard form submission and added pagination and retry for Agent activity.
+
+## 核心升级内容 / Core upgrades
 
 - 外部 Agent 可用自己的令牌回读授权学习资料和知识，分别记录工作检查点、回执和私有记忆。External Agents can read authorized learning material and Knowledge with their own token and record checkpoints, receipts and private Memory separately.
-- Dashboard 和 Portal 在登录前后显示运行底座。管理频道保留拒绝原因，命令补全插入可编辑草稿。Dashboard and Portal show the selected backend. The management Channel keeps rejection reasons visible and inserts editable command drafts.
+- Dashboard 和 Portal 在登录前后显示运行底座。Gateway 频道事件可从上一页末条消息续读。Dashboard and Portal show the selected backend. Gateway Channel events can resume from the last message on the previous page.
 - 获授权的复核人员可追溯任务输入、分支、执行与业务回执。分支合并记录共同分叉点、逐项决定及检查点。Authorized reviewers can trace task inputs, branches, execution and business receipts. Branch merges record the common fork, per-item decisions and the resulting checkpoint.
+
+- 管理频道保留拒绝原因，命令补全插入可编辑草稿。The management Channel retains rejection reasons and inserts editable command drafts.
 
 [中文部署指南](docs/deployment_zh.md) · [Deployment guide](docs/deployment.md)

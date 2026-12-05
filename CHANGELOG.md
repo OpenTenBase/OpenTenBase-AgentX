@@ -2,23 +2,37 @@
 
 ## v5.0.6 - 2026-12-04
 
-### 中文
+### 缺陷修复与稳定性改进 / Defect fixes and reliability
 
-- **升级与任务续办**：从 v5.0.5 升级前先备份 PostgreSQL 数据库。使用新包执行 `upgrade --from-version 5.0.5`，完成后用 `verify` 核对终点迁移 127。服务重启后，原 Agent 可以使用原凭据读取自己的计划与步骤、查看已保存的步骤创建时间，并继续完成任务。
-- **任务溯源与 DB4A2A**：具有 `tasks.read`、`graphs.read` 的 Agent 可在实例安全域内通过 `GET /api/gateway/lineage/TASK/{object_id}` 回读自己的任务图。发送 Agent 可用具有 `agents.operate` 范围的 Gateway 令牌派发引用。审阅者可沿任务关联核对派发双方、上下文引用、快照摘要和状态；读取正文另行校验权限。无效引用或分支请求返回 HTTP 400。
-- **工作区与分支**：SDK 在一次事务中完成会话交接，可传入 `expected_session_id` 安全重试。并发保存检查点时，每次调用返回自身记录的 ID。分支合并可从共同分叉点预览并记录逐项决定。迁移 125 按分叉检查点校正父分支，迁移 127 仅在原会话、工作区和 Agent 均匹配时恢复旧检查点的活动分支归属。重复恢复暂停的分支会沿用已恢复的会话。
-- **授权与身份**：修复创建委派时数据范围校验引起的 HTTP 503。迁移 126 为新委派保存 UTC 截止时刻，历史截止时间沿用原语义。管理员可设置或重置工作区、Agent 操作和图读取的 `ASSIGNED` 权限，也可授予或撤销对单条共享上下文的读取权。撤销 `knowledge.read` 后，已有令牌再次读取知识将返回 HTTP 403。同名数据库重新部署时，新注册 Agent 可获得独立的 PostgreSQL 登录角色。
-- **Graph、知识与记忆**：Task 和 Loop 只推进所绑定 Graph Run 的节点。跨多个获准安全域启动时可指定运行域；以同一幂等键重试会返回已有运行的真实状态。等待 Worker 领取就绪节点时，A2A 任务可以保持 `working`。任务和工作区溯源按可读节点填充查询窗口；实体图检索对循环路径去重。知识与记忆图继续核验来源和安全域。
-- **接入与管理界面**：接入指南串起授权学习资料、首个受管任务、私有记忆、检查点与回执。Dashboard 和 Portal 显示 PostgreSQL 底座。管理频道补全命令时插入可编辑草稿，保留拒绝原因；Gateway 频道事件可用上一页末条消息 ID 续读。智能体注册表支持分页和失败重试。
+- 修复创建权限委派时数据范围校验导致的 HTTP 503。无效 DB4A2A 引用或分支请求返回 HTTP 400。
+- 修复工作区交接回滚、前序会话校验、并发检查点回读及分支父级归属。重复恢复暂停分支沿用同一会话。
+- 修复任务与工作区溯源查询窗口被不可读记录占用的问题。Graph 节点推进绑定具体运行，A2A 状态在 Worker 领取前保持准确。
+- 修复循环实体图重复结果、知识撤权对已有令牌不生效，以及数据库恢复后 Agent 登录身份冲突。
+- 管理频道保留拒绝原因并插入可编辑命令草稿。Agent 注册表支持分页和失败重试。
 
-### English
+### 核心升级内容 / Core upgrades
 
-- **Upgrade and task continuity.** Back up the v5.0.5 PostgreSQL database, run `upgrade --from-version 5.0.5` with the new package, then use `verify` to confirm migration 127. After restart, Agents can use their existing credentials to read their original plans and steps, see stored step creation times and finish the work.
-- **Task lineage and DB4A2A.** Agents with `tasks.read` and `graphs.read` can read their own task graph through `GET /api/gateway/lineage/TASK/{object_id}` within the instance security domain. Senders can dispatch references with their own Gateway token scoped to `agents.operate`. Reviewers can follow a task link to inspect the participants, context reference, snapshot digest and dispatch status. Reading the context body requires separate authorization. Invalid references or branch requests return HTTP 400.
-- **Workspaces and branches.** SDK handoffs commit atomically and support retries with `expected_session_id`. Concurrent checkpoint writes each return their own record ID. Merge review starts at the common fork and records each decision. Migration 125 reconciles parent branches from fork checkpoints. Migration 127 restores an active branch only when the original session, workspace and Agent agree. Repeated branch resume reuses the recovered session.
-- **Access and identity.** Fixed an HTTP 503 caused by data-scope validation during delegation creation. Migration 126 stores UTC deadlines for new delegations and preserves historical deadline semantics. Administrators can grant or reset assigned workspace, Agent operation and graph-read permissions, and grant or revoke read access to a single shared context. Revoking `knowledge.read` takes effect on the next read with an existing token (HTTP 403). Newly registered Agents can obtain independent PostgreSQL logins after redeployment under a reused database name.
-- **Graph execution, Knowledge and Memory.** Tasks and Loops advance nodes in their bound Graph Run. Callers authorized in several domains can select the run domain. An idempotent retry returns the existing run’s stored status. An A2A task can remain `working` while ready nodes await a Worker. Task and workspace lineage fill the query window with readable nodes. Entity traversal deduplicates cycles. Knowledge and Memory graph reads verify source and domain access.
-- **Onboarding and administration.** The onboarding guide connects authorized learning, the first managed task, private Memory, checkpoints and receipts. Dashboard and Portal identify PostgreSQL. Management Channel completion inserts an editable draft and keeps rejection reasons visible. Gateway event paging resumes from the last message ID. The Agent registry supports pagination and retry.
+- **Agent 接入与受管工作**：Agent 可按包内指南读取授权学习资料，分别记录私有记忆、工作检查点与业务回执。
+- **任务溯源与 DB4A2A**：获授权的 Agent 可读取本人任务图并以自身 Gateway 身份派发引用。审阅者可追溯任务来源、分支、执行和业务回执，正文按独立权限读取。
+- **分支合并**：从共同分叉点预览，逐项记录采纳决定，并提交结果检查点和合并证据。
+- **管理与界面**：Dashboard 和 Portal 显示 PostgreSQL 底座。Gateway 频道事件支持续页读取。
+- **升级路径**：从 v5.0.5 备份数据库后执行升级，并以 `verify` 核对迁移 127。
+
+### Defect fixes and reliability
+
+- Fixed HTTP 503 during permission-delegation data-scope validation. Invalid DB4A2A references or branch requests return HTTP 400.
+- Fixed workspace handoff rollback, predecessor-session checks, concurrent checkpoint readback, and parent-branch assignment. Repeated resume of a paused branch reuses its session.
+- Fixed readable-node pagination in task and workspace lineage. Graph transitions remain bound to their run, and A2A status stays accurate while work awaits a Worker.
+- Fixed duplicate results in cyclic entity traversal, revocation of Knowledge access for existing tokens, and Agent login collisions after database restoration.
+- The management Channel retains rejection reasons and inserts editable command drafts. The Agent registry supports pagination and retry.
+
+### Core upgrades
+
+- **Agent onboarding and managed work.** Agents can follow the packaged guidance to read authorized learning and keep private Memory, work checkpoints, and business receipts separately.
+- **Task lineage and DB4A2A.** Authorized Agents can read their own task graph and dispatch references with their own Gateway identity. Reviewers can trace task origins, branches, execution, and business receipts. Context contents remain separately authorized.
+- **Branch merge.** Preview from the common fork, record each adoption decision, and commit the result checkpoint with merge evidence.
+- **Administration and interface.** Dashboard and Portal identify PostgreSQL. Gateway Channel events support continuation across pages.
+- **Upgrade path.** Back up the v5.0.5 database, upgrade with the new package, and use `verify` to confirm migration 127.
 
 [完整版本说明 / Release notes](RELEASE_NOTES_v5.0.6.md) · [升级指南](docs/migration_zh.md) · [Migration guide](docs/migration.md)
 

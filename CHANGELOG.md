@@ -1,6 +1,6 @@
 # OpenTenBase AgentX 更新日志 / Changelog
 
-## v5.0.6 - 2026-12-04
+## v5.0.6 - 2026-12-08
 
 ### 缺陷修复与稳定性改进 / Defect fixes and reliability
 
@@ -9,6 +9,9 @@
 - 修复任务与工作区溯源查询窗口被不可读记录占用的问题。Graph 节点推进绑定具体运行，A2A 状态在 Worker 领取前保持准确。
 - 修复循环实体图重复结果、知识撤权对已有令牌不生效，以及数据库恢复后 Agent 登录身份冲突。
 - 管理频道保留拒绝原因并插入可编辑命令草稿。Agent 注册表支持分页和失败重试。
+- 修复包内实时数据库验证器对历史 5.0.x 迁移台账的识别，同时继续核验匹配记录的状态、校验和与数据库对象。
+- 退出 Graph 页面时取消待执行的布局调整。OpenAPI 操作标识保持唯一，历史兼容路径仍可调用。
+- 修复 Dashboard 重新登录后新会话与 CSRF 凭据不匹配导致的 HTTP 403。
 
 ### 核心升级内容 / Core upgrades
 
@@ -25,6 +28,9 @@
 - Fixed readable-node pagination in task and workspace lineage. Graph transitions remain bound to their run, and A2A status stays accurate while work awaits a Worker.
 - Fixed duplicate results in cyclic entity traversal, revocation of Knowledge access for existing tokens, and Agent login collisions after database restoration.
 - The management Channel retains rejection reasons and inserts editable command drafts. The Agent registry supports pagination and retry.
+- Fixed packaged live-database validation of historical 5.0.x migration ledgers while retaining status, checksum and database-object checks.
+- Cancel pending Graph layout work when the view closes. Preserve unique OpenAPI operation identifiers and keep legacy compatibility routes callable.
+- Fixed HTTP 403 after Dashboard re-login by keeping the new session cookie and its matching CSRF token together.
 
 ### Core upgrades
 

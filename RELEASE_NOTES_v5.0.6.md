@@ -1,6 +1,6 @@
 # OpenTenBase AgentX v5.0.6
 
-打包日期 / Packaging date · {{RELEASE_DATE}}
+打包日期 / Packaging date · 2026-12-08
 
 从 v5.0.5 升级前先备份 PostgreSQL 数据库。使用新包执行 `upgrade --from-version 5.0.5`，再用 `verify` 核对终点迁移 127。重启后，原 Agent 可读取自己的任务和步骤、查看已保存的步骤创建时间，并继续完成任务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。工作区 SDK 交接可传入 `expected_session_id`（空工作区传 `None`）。响应丢失后可用原条件重试，前序会话已变更时请调用 `recover_workspace` 核对。Gateway 频道事件可用本页末条消息 ID 作为 `before` 继续读取。
 
@@ -99,12 +99,18 @@ before upgrading from v5.0.5. Run the independent verification after upgrading.
 - 修复任务溯源查询窗口被不可读记录占用、循环实体重复结果、知识撤权未及时作用于已有令牌，以及数据库恢复后的 Agent 登录冲突。
 - Graph 节点状态绑定具体运行，并在 Worker 领取就绪节点前保持准确的 A2A 状态。
 - 修复兼容 Dashboard 表单提交，并为 Agent 活动提供分页与失败重试。
+- 包内实时数据库验证器现在可识别已登记在早期 5.0.x 版本中的迁移记录，并继续核验状态、校验和及数据库对象。
+- 退出 Graph 页面时取消待执行的布局调整。OpenAPI 操作标识保持唯一，历史兼容路径仍可调用。
+- 修复 Dashboard 重新登录后新会话与 CSRF 凭据不匹配导致的 HTTP 403。
 
 - Fixed HTTP 503 during permission-delegation data-scope validation. Invalid DB4A2A references or branch requests return HTTP 400.
 - Fixed workspace-handoff rollback, predecessor-session checks, concurrent checkpoint readback, branch-parent links, history ordering, and repeated-resume behavior.
 - Fixed unreadable records consuming task-lineage query windows, duplicate results in cyclic entity traversal, Knowledge revocation for existing tokens, and Agent login conflicts after database restoration.
 - Graph node state is bound to a specific run, and A2A status remains accurate while ready nodes await a Worker.
 - Fixed legacy Dashboard form submission and added pagination and retry for Agent activity.
+- The packaged live database validator now recognizes migration rows recorded under earlier 5.0.x versions while continuing to verify status, checksum and database objects.
+- Leaving the Graph page cancels pending layout work. OpenAPI operation identifiers are unique, and legacy compatibility routes remain callable.
+- Fixed HTTP 403 after Dashboard re-login by keeping the new session cookie and its matching CSRF token together.
 
 ## 核心升级内容 / Core upgrades
 

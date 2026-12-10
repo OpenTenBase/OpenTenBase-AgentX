@@ -1,5 +1,29 @@
 # OpenTenBase AgentX 更新日志 / Changelog
 
+## v5.0.7 - 2026-12-10
+
+### 核心升级内容 / Core upgrades
+
+- 按任务尝试查看执行证据，并在任务关系和工作交接中回读获准的原始来源段落。
+- 已登记 Agent 的新实例可预检、回读并确认原工作的检查点。
+- 缺陷任务按规格、Git 提交及受测包摘要保留复测和独立审核记录。
+- 明确选择的连续回合可复用符合条件的上下文准备结果。
+
+- Inspect task-attempt evidence and read authorized original passages from task lineage and handoffs.
+- Preflight, read and acknowledge the original Work checkpoint with a replacement instance.
+- Bind defect verification and independent review to the specification, Git commit and tested package digest.
+- Reuse eligible context preparation on explicitly selected continuation turns.
+
+### 部署与兼容 / Deployment and compatibility
+
+- 使用 PostgreSQL/OpenTenBase 的 pg 适配器。按包内说明从 v5.0.6 升级并验证迁移账本。
+- Use the PostgreSQL/OpenTenBase adapter and the packaged v5.0.6 upgrade and verification instructions.
+
+### 缺陷修复 / Defect fixes
+
+- 新增或重注册 Agent 时保持上下文授权表的内部访问边界和授权视图的只读权限。迁移 128 校正受旧版注册影响的授权。
+- Enrollment and re-enrollment preserve internal context-grant access and the authorized view's read-only permissions. Migration 128 repairs grants affected by legacy enrollment.
+
 ## v5.0.6 - 2026-12-08
 
 ### 缺陷修复与稳定性改进 / Defect fixes and reliability

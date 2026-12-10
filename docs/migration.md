@@ -1,4 +1,4 @@
-# Migration guide v5.0.6
+# Migration guide v5.0.7
 
 > Installed product: **OpenTenBase AgentX**; supported backends: **pg**; edition: **Community**; license: **Apache-2.0**. Other backends and Enterprise-only capabilities discussed below describe differences; they do not extend this package's scope.
 
@@ -6,9 +6,9 @@
 
 ## Current contract
 
-Run the same-version upgrade with `--from-version 5.0.6` before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
+Back up the database and run `upgrade --from-version 5.0.6` with the new package before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
 
-For v5.0.6, the PostgreSQL deployment chain ends at migration 127. Migration 125 restores checkpoint-derived branch parents on same-version upgrades.
+In v5.0.7, PostgreSQL migration 128 restores read-only access to the authorized context view and protects the internal grant table. Migration 125 restores checkpoint-derived branch parents.
 Historical v5.0.5 migrations remain part of the predecessor chain.
 
 OpenTenBase AgentX supports **PostgreSQL**. Its generated baseline manifest and
@@ -31,13 +31,11 @@ v5.0.4 adds STATUSPAGE Source kind migration 119 and prerequisite 120, which
 repairs only the exact supported historical Source constraints before unchanged
 119 executes. v5.0.5 appends `121_v5_0_5_pg_context_self_read.sql`, restoring
 ACTIVE Agents' own-context reads through their registered native identity.
-The current PostgreSQL terminal is **127**. Migration 122 stores department
+Migration 122 stores department
 leader visibility, and 123 adds context-merge and task-lineage records. Verify
 121's own, other, forged and write controls and the actual 122/123 objects.
-Select `--from-version 5.0.5` for the v5.0.5 upgrade or
-`--from-version 5.0.6` for the same-version update. The tool verifies
-predecessor objects and digests before applying missing steps. Preserve native
-backups and historical checksums.
+The upgrade verifies predecessor objects and digests before applying missing steps.
+Run `verify` separately. Preserve native backups and historical checksums.
 
 The package's sole PostgreSQL baseline is `scripts/deploy/baseline_v*.json`.
 Use its PostgreSQL SQL, driver and `config.example.json`. A shared version number
@@ -84,8 +82,8 @@ Use the installed package's Python environment and work from its root:
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.0.6 \
-  --from-version 5.0.5 \
+  --database pg --edition community --version 5.0.7 \
+  --from-version 5.0.6 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -163,10 +161,10 @@ checksum, skip a failed fragment or assume an interrupted statement committed.
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -180,7 +178,7 @@ verified, stop and use the database's documented recovery procedure.
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config /absolute/path/config.json
 ```
 

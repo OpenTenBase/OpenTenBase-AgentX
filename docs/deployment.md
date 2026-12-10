@@ -1,4 +1,4 @@
-# Deployment guide v5.0.6
+# Deployment guide v5.0.7
 
 > Installed product: **OpenTenBase AgentX**; supported backends: **pg**; edition: **Community**; license: **Apache-2.0**. Other backends and Enterprise-only capabilities discussed below describe differences; they do not extend this package's scope.
 
@@ -77,12 +77,11 @@ chain extends migration 102 with `103_v5_0_1_memory_quality.sql`,
 its own structure manifest. Historical SQL and applied checksums keep their
 original identities.
 
-For v5.0.6, continue through 106–114, 117, 120, 119, 121, 122, 123, 124, 125, 126 and 127.
-The current PostgreSQL terminal is **127**. Apply prerequisite 120 before 119.
+For v5.0.7, continue through 106–114, 117, 120, 119 and 121–128.
+Migration 128 restores the PostgreSQL context-read grants. Apply prerequisite 120 before 119.
 Verify 121's native own-context reads and other/forged/write denials, 122's
 department visibility and 123's lineage objects, along with the complete
-historical chain. See [migration](migration.md) for the explicit upgrade
-options and same-version migration.
+historical chain. See [migration](migration.md) for the upgrade sequence.
 
 Postflight verifies the actual time/note/retrospective, context/asset/source and
 answer-quality structures, APPLIED entries and script digests. A terminal 105
@@ -96,7 +95,7 @@ file with mode `0600` or stricter, then run from the package root:
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_platform.sh initialize \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config "$CX_CONFIG_PATH" \
   --admin-password-file /absolute/path/admin.password
 ```
@@ -124,7 +123,7 @@ They must not enter public archives.
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config "$CX_CONFIG_PATH"
 ./start_web_server.sh start
 ./start_web_server.sh status

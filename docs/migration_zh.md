@@ -1,4 +1,4 @@
-# 迁移指南 v5.0.6
+# 迁移指南 v5.0.7
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -6,7 +6,9 @@
 
 ## 当前合同
 
-已有安装请在启动新版服务前使用 `--from-version 5.0.6` 完成同版本升级。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
+备份已有数据库，用新版安装包执行 `upgrade --from-version 5.0.6` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
+
+v5.0.7 新增迁移 128，恢复 PostgreSQL 授权上下文视图的只读权限，并保护内部授权表。
 
 OpenTenBase AgentX 仅支持 **PostgreSQL**。生成的基线清单和校验和定义有序部署合同。
 产品标识变化不能成为修改已应用 SQL 或接管其他产品数据库的理由。
@@ -24,11 +26,10 @@ v5.0.2 新增 106–110，其中 110 修正历史审批约束。v5.0.3 保留该
 v5.0.4 新增 STATUSPAGE 来源类型迁移 119 及前置 120；120 仅修复受支持的精确
 历史来源约束，再执行未改写的 119。v5.0.5 追加
 `121_v5_0_5_pg_context_self_read.sql`，通过已登记原生身份恢复 ACTIVE Agent
-对自己上下文的读取。当前 PostgreSQL 终点为 **127**。同版本升级时，迁移 125 会按分叉检查点校正父分支。迁移 122 保存部门负责人可见范围，
+对自己上下文的读取。迁移 125 按分叉检查点校正父分支，迁移 122 保存部门负责人可见范围，
 迁移 123 增加上下文合并和任务溯源记录。核验 121 的自有读取、其他上下文、伪造身份和
-直接写入控制，以及 122/123 的实际对象。升到 v5.0.6 时从 v5.0.5 使用
-`--from-version 5.0.5`；已有 v5.0.6 安装执行同版本更新时使用
-`--from-version 5.0.6`。工具先核对前序结构与摘要，再应用缺少的步骤。保留原生备份、历史 SQL 和校验和。
+直接写入控制，以及 122/123 的实际对象。工具先核对前序结构与摘要，再应用缺少的步骤。
+升级后单独执行 `verify`。保留原生备份、历史 SQL 和校验和。
 
 本包唯一的 PostgreSQL 基线位于 `scripts/deploy/baseline_v*.json`，仅使用包内
 PostgreSQL 脚本、驱动和 `config.example.json`。版本号相同不能授权将其他产品
@@ -70,8 +71,8 @@ DBA 负责原生备份与恢复，变更前建立并测试恢复边界。客户�
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.0.6 \
-  --from-version 5.0.5 \
+  --database pg --edition community --version 5.0.7 \
+  --from-version 5.0.6 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -129,10 +130,10 @@ PostgreSQL 在历史状态分区 Task Plan 表没有全局 PLAN_ID 键的情况�
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -142,7 +143,7 @@ bash scripts/install_platform.sh resume \
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.6 \
+  --database pg --edition community --version 5.0.7 \
   --config /absolute/path/config.json
 ```
 

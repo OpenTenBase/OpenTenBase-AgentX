@@ -11,20 +11,20 @@
     "display": "PostgreSQL"
   },
   "edition": "Community",
-  "version": "5.0.5",
+  "version": "5.0.7",
   "python_requirement": ">=3.14",
   "profile": "production",
   "graph_engineering": true,
   "graph_preview": false,
-  "release_date": "2026-11-11",
-  "source_commit": "1c4963ea7b0bd0f3aee64496bbd219b7ca814426",
+  "release_date": "2026-12-10",
+  "source_commit": "d8fa342c5998551e0ba7c6d39e5a760734afbab5",
   "license": "Apache-2.0",
   "features": [],
   "session_timeout_seconds": 300,
   "assets": {
     "opentenbase-mark.png": "cd90ea85f265f23de2b00bedd0fe4bdcf77521e758c658ca046d3841c786460c"
   },
-  "notes": "RELEASE_NOTES_v5.0.5.md",
+  "notes": "RELEASE_NOTES_v5.0.7.md",
   "generated_package_guard": "build.py",
   "graph_migrations": [
     "9_v4_2_0_graph_engineering.sql",
@@ -64,8 +64,8 @@
     "delivery": "separate",
     "snapshots": {
       "pg": {
-        "revision": "4bda0937160053fc52b7d38ae2c2da6d01470bb05b85b0c68bb7c591905624c2",
-        "sha256": "5b060f0d11283050d7f335d75cb0ad5c83844dafeda8bb1256d34f7a5611c42e"
+        "revision": "c0f877ad4bdf17fa7ffabfb25de1ed9b5d0088d6fcd3ee3b9df05cfa9f4f2101",
+        "sha256": "a4112642ce0c08b80357706468a6139ec55c63bce84abd56ae9cde36a6f52999"
       }
     }
   }

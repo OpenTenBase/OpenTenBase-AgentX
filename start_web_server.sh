@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OpenTenBase AgentX v5.0.4 - AI Agent Infra v5.0.4 - PostgreSQL Community unified FastAPI/Uvicorn server controller.
+# OpenTenBase AgentX v5.0.7 - AI Agent Infra v5.0.7 - PostgreSQL Community unified FastAPI/Uvicorn server controller.
 
 set -euo pipefail
 
@@ -39,7 +39,7 @@ LOG_FILE="${CX_WEB_LOG_FILE:-$SCRIPT_DIR/chuanxu_web.log}"
 export CX_DATABASE_DIALECT="$DB_DIALECT"
 export CX_REQUIREMENTS_FILE="$("$PYTHON" -m lib.database_selection --requirements)"
 export CX_RUNTIME_PROFILE="$PROFILE"
-export AI_AGENT_RELEASE_DATE="2026-11-05"
+export AI_AGENT_RELEASE_DATE="2026-12-10"
 
 read_config() {
   "$PYTHON" - "$1" "$2" <<'PY'
@@ -125,7 +125,7 @@ start_server() {
     echo "FastAPI and Uvicorn are not installed for the selected Python. Run scripts/install_offline.sh with the same Python 3.14+ interpreter, then retry." >&2
     exit 1
   fi
-  echo "Starting OpenTenBase AgentX v5.0.4 ($DB_DIALECT, $PROFILE) on $HOST:$PORT"
+  echo "Starting OpenTenBase AgentX v5.0.7 ($DB_DIALECT, $PROFILE) on $HOST:$PORT"
   setsid nohup "$PYTHON" -m uvicorn web_app:app --host "$HOST" --port "$PORT" \
     --no-proxy-headers --no-access-log >>"$LOG_FILE" 2>&1 &
   echo "$!" >"$PID_FILE"

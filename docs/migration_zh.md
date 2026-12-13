@@ -1,4 +1,4 @@
-# 迁移指南 v5.0.7
+# 迁移指南 v5.0.8
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -6,7 +6,25 @@
 
 ## 当前合同
 
-备份已有数据库，用新版安装包执行 `upgrade --from-version 5.0.6` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
+备份已有数据库，用新版安装包执行 `upgrade --from-version 5.0.7` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
+
+v5.0.8 的 PostgreSQL 迁移 129 收回运行角色对七张平台管理表的直接权限。升级保留原有业务和历史记录。新装只预置系统配置及内置模板，示例数据须单独选择。
+
+### 已有 PostgreSQL 数据的独立核查
+
+1. 暂停写入，完成全库备份并先在隔离副本验证恢复。分别核对注册记录、工作区、任务、关联会话和回执。名称和日期不足以确认记录来源。
+2. 在副本上用下方只读查询预览。按主键、所属主体、关联工作和历史回执逐条确认，记录批准处理的 ID 和原状态。无法确认或仍有关联业务的记录保留。
+3. 在副本上先通过管理界面停用经批准且有关联主体的测试身份，核对任务、工作区和回执。没有主体的旧记录只列入核查清单。停用会撤销现有实例和凭据，重新启用无法还原原会话。完整回退须在写入仍暂停时切回已验证的备份，并复核配置与登录。
+
+```sql
+BEGIN READ ONLY;
+SELECT agent_id, status FROM public.agent_registry ORDER BY agent_id;
+SELECT workspace_id, current_agent_id, status FROM public.workspaces ORDER BY workspace_id;
+SELECT plan_id, agent_id, status FROM public.task_plans ORDER BY plan_id, status;
+ROLLBACK;
+```
+
+### 历史迁移与升级顺序
 
 v5.0.7 新增迁移 128，恢复 PostgreSQL 授权上下文视图的只读权限，并保护内部授权表。
 
@@ -71,8 +89,8 @@ DBA 负责原生备份与恢复，变更前建立并测试恢复边界。客户�
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.0.7 \
-  --from-version 5.0.6 \
+  --database pg --edition community --version 5.0.8 \
+  --from-version 5.0.7 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -130,10 +148,10 @@ PostgreSQL 在历史状态分区 Task Plan 表没有全局 PLAN_ID 键的情况�
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -143,7 +161,7 @@ bash scripts/install_platform.sh resume \
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config /absolute/path/config.json
 ```
 

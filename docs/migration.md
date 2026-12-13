@@ -1,4 +1,4 @@
-# Migration guide v5.0.7
+# Migration guide v5.0.8
 
 > Installed product: **OpenTenBase AgentX**; supported backends: **pg**; edition: **Community**; license: **Apache-2.0**. Other backends and Enterprise-only capabilities discussed below describe differences; they do not extend this package's scope.
 
@@ -6,7 +6,25 @@
 
 ## Current contract
 
-Back up the database and run `upgrade --from-version 5.0.6` with the new package before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
+Back up the database and run `upgrade --from-version 5.0.7` with the new package before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
+
+PostgreSQL migration 129 in v5.0.8 removes direct runtime grants on seven platform-managed tables. Upgrades preserve business records and history. New installations include system settings and built-in templates. Examples are optional.
+
+### Review existing PostgreSQL data separately
+
+1. Pause writes, take a full backup and verify a restore in isolation. Check registrations, workspaces, tasks, related sessions and receipts. Names and dates alone cannot establish origin.
+2. Preview the copy with the read-only queries below. Record approved IDs and original states after checking ownership, linked work and receipts. Retain ambiguous records and any with business dependencies.
+3. On the copy, disable only approved test identities with a matching principal through product administration. Verify tasks, workspaces and receipts. Keep unmatched registry rows for review. Disabling an identity revokes instances and credentials. Re-enabling it cannot restore those sessions. For a full rollback, switch back to the verified backup while writes are paused and check configuration and login.
+
+```sql
+BEGIN READ ONLY;
+SELECT agent_id, status FROM public.agent_registry ORDER BY agent_id;
+SELECT workspace_id, current_agent_id, status FROM public.workspaces ORDER BY workspace_id;
+SELECT plan_id, agent_id, status FROM public.task_plans ORDER BY plan_id, status;
+ROLLBACK;
+```
+
+### Earlier migrations and upgrade order
 
 In v5.0.7, PostgreSQL migration 128 restores read-only access to the authorized context view and protects the internal grant table. Migration 125 restores checkpoint-derived branch parents.
 Historical v5.0.5 migrations remain part of the predecessor chain.
@@ -82,8 +100,8 @@ Use the installed package's Python environment and work from its root:
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.0.7 \
-  --from-version 5.0.6 \
+  --database pg --edition community --version 5.0.8 \
+  --from-version 5.0.7 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -161,10 +179,10 @@ checksum, skip a failed fragment or assume an interrupted statement committed.
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -178,7 +196,7 @@ verified, stop and use the database's documented recovery procedure.
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config /absolute/path/config.json
 ```
 

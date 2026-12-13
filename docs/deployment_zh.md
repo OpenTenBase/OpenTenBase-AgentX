@@ -1,4 +1,4 @@
-# 部署指南 v5.0.7
+# 部署指南 v5.0.8
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -61,7 +61,7 @@ python scripts/verify_deps.py --database pg
 `103_v5_0_1_memory_quality.sql`、`104_v5_0_1_context_assets.sql` 和
 `105_v5_0_1_answer_quality.sql`，每项均带结构清单。历史 SQL 和已应用校验和保持原身份。
 
-v5.0.7 继续执行 106–114、117、120、119 和 121–128。迁移 128 恢复 PostgreSQL 上下文读取权限。
+v5.0.8 继续执行 106–114、117、120、119 和 121–129。迁移 128 恢复 PostgreSQL 上下文读取权限。
 120 是在 119 前执行的前置。核验 121 的原生自有上下文读取、其他上下文/
 伪造身份/直接写入拒绝、122 的部门可见范围、123 的溯源对象及完整历史链。升级和
 升级步骤见[迁移](migration_zh.md)。
@@ -75,7 +75,7 @@ SQL 拒绝和 Task/Step/连续性依赖仍属升级验证范围；空库初始�
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_platform.sh initialize \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config "$CX_CONFIG_PATH" \
   --admin-password-file /absolute/path/admin.password
 ```
@@ -97,7 +97,7 @@ bash scripts/install_platform.sh initialize \
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.7 \
+  --database pg --edition community --version 5.0.8 \
   --config "$CX_CONFIG_PATH"
 ./start_web_server.sh start
 ./start_web_server.sh status

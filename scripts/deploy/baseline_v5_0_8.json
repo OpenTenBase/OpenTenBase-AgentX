@@ -1,9 +1,9 @@
 {
-  "version": "5.0.7",
+  "version": "5.0.8",
   "database": "pg",
   "fresh_install": true,
   "deployment": "bootstrap-deployment-agent",
-  "required_terminal_migration": "128_v5_0_7_context_read_grant_boundary.sql",
+  "required_terminal_migration": "129_v5_0_8_runtime_control_tables.sql",
   "historical_chain": "retained-for-audit",
   "withdrawn_upgrade_sources": [
     "4.4.8"

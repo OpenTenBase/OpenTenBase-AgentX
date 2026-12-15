@@ -1,4 +1,4 @@
-# Migration guide v5.0.8
+# Migration guide v5.1.0
 
 > Installed product: **OpenTenBase AgentX**; supported backends: **pg**; edition: **Community**; license: **Apache-2.0**. Other backends and Enterprise-only capabilities discussed below describe differences; they do not extend this package's scope.
 
@@ -6,7 +6,9 @@
 
 ## Current contract
 
-Back up the database and run `upgrade --from-version 5.0.7` with the new package before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
+Back up the database and run `upgrade --from-version 5.0.8` with the new package before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
+
+Upgrading from v5.0.8 to v5.1.0 applies migration 130 on PostgreSQL. The migration snapshots existing templates and binds matching Agents and requests to their initial versions. Back up data and configuration before upgrading. Run verify and check historical bindings before restarting services.
 
 PostgreSQL migration 129 in v5.0.8 removes direct runtime grants on seven platform-managed tables. Upgrades preserve business records and history. New installations include system settings and built-in templates. Examples are optional.
 
@@ -100,8 +102,8 @@ Use the installed package's Python environment and work from its root:
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.0.8 \
-  --from-version 5.0.7 \
+  --database pg --edition community --version 5.1.0 \
+  --from-version 5.0.8 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -179,10 +181,10 @@ checksum, skip a failed fragment or assume an interrupted statement committed.
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.0.8 \
+  --database pg --edition community --version 5.1.0 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.0.8 \
+  --database pg --edition community --version 5.1.0 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -196,7 +198,7 @@ verified, stop and use the database's documented recovery procedure.
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.0.8 \
+  --database pg --edition community --version 5.1.0 \
   --config /absolute/path/config.json
 ```
 

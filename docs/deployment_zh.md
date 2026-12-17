@@ -1,4 +1,4 @@
-# 部署指南 v5.1.0
+# 部署指南 v5.1.1
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -75,7 +75,7 @@ SQL 拒绝和 Task/Step/连续性依赖仍属升级验证范围；空库初始�
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_platform.sh initialize \
-  --database pg --edition community --version 5.1.0 \
+  --database pg --edition community --version 5.1.1 \
   --config "$CX_CONFIG_PATH" \
   --admin-password-file /absolute/path/admin.password
 ```
@@ -97,7 +97,7 @@ bash scripts/install_platform.sh initialize \
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.1.0 \
+  --database pg --edition community --version 5.1.1 \
   --config "$CX_CONFIG_PATH"
 ./start_web_server.sh start
 ./start_web_server.sh status

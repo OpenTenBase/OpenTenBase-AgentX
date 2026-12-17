@@ -1,4 +1,4 @@
-# 迁移指南 v5.1.0
+# 迁移指南 v5.1.1
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -6,7 +6,9 @@
 
 ## 当前合同
 
-备份已有数据库，用新版安装包执行 `upgrade --from-version 5.0.8` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
+从 v5.1.0 升级至 v5.1.1 时，系统核验截至迁移 130 的 PostgreSQL 结构，不重放历史 SQL。
+
+备份已有数据库，用新版安装包执行 `upgrade --from-version 5.1.0` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
 
 从 v5.0.8 升级到 v5.1.0 时，PostgreSQL 应用迁移 130。迁移保存已有模板的初始版本，并为可匹配的 Agent 与申请补录版本引用。升级前备份数据和配置，完成后运行 verify 并核对模板版本与历史绑定。
 
@@ -91,8 +93,8 @@ DBA 负责原生备份与恢复，变更前建立并测试恢复边界。客户�
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.1.0 \
-  --from-version 5.0.8 \
+  --database pg --edition community --version 5.1.1 \
+  --from-version 5.1.0 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -150,10 +152,10 @@ PostgreSQL 在历史状态分区 Task Plan 表没有全局 PLAN_ID 键的情况�
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.1.0 \
+  --database pg --edition community --version 5.1.1 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.1.0 \
+  --database pg --edition community --version 5.1.1 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -163,7 +165,7 @@ bash scripts/install_platform.sh resume \
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.1.0 \
+  --database pg --edition community --version 5.1.1 \
   --config /absolute/path/config.json
 ```
 

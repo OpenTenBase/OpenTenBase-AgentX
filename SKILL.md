@@ -1,6 +1,6 @@
 # OpenTenBase AgentX / OpenTenBase AgentX
 
-Version: 5.1.1. Package: `OpenTenBase-AgentX`.
+Version: 5.1.2. Package: `OpenTenBase-AgentX`.
 Edition: Community. License: Apache-2.0.
 Supported database keys / 支持的数据库标识: `pg`.
 
@@ -88,19 +88,19 @@ infer a successful action from model text; inspect returned entity/status facts.
 
 ## Install and initialize
 
-Use the full package with Python 3.14+ and supported Linux/glibc. Set
-`database.type=pg`, protect configuration and install only the PostgreSQL profile
-with `bash scripts/install_offline.sh --database pg`. Use the root
-`requirements.txt` and a dedicated virtual environment. The DBA first prepares
+The Linux x86-64 package includes Python 3.14. Set
+`database.type=pg`, protect configuration and verify the PostgreSQL profile
+with `bash scripts/install_offline.sh --database pg`. The root
+`requirements.txt` supports manual dependency builds. The DBA first prepares
 a dedicated empty PostgreSQL database, bounded Owner and the packaged
 `scripts/deploy/0_pg_database_prerequisites.sql`. No extra account-status view
 is required. See [deployment](docs/deployment.md),
 [minimum privileges](docs/minimum-privileges.md) and
 [native identity](docs/native-identity.md).
 
-For v5.1.0, verify the complete PostgreSQL chain through migration 130,
+For v5.1.2, verify the complete PostgreSQL chain through migration 131,
 including 120 before 119, 121's own-context reads, 122's department visibility
-and 123's task-lineage objects. Follow the v5.1.0 upgrade
+and 123's task-lineage objects. Follow the v5.1.1 upgrade
 sequence in [migration](docs/migration.md). For Agent workflows, see
 [task lineage and reviewed branch merges](docs/property-graph-lineage.md).
 
@@ -108,7 +108,7 @@ sequence in [migration](docs/migration.md). For Agent workflows, see
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_offline.sh --database pg
 bash scripts/install_platform.sh initialize \
-  --database pg --edition community --version 5.1.1 \
+  --database pg --edition community --version 5.1.2 \
   --config "$CX_CONFIG_PATH" \
   --admin-password-file /absolute/path/admin.password
 ./start_web_server.sh start
@@ -249,23 +249,23 @@ Schema Owner。是否成功以返回的实体和状态为准。
 
 ### 安装与运行
 
-完整保留离线包，使用 Python 3.14+ 和受支持 Linux/glibc。配置 `database.type=pg`，
-保护私有配置，执行 `bash scripts/install_offline.sh --database pg`，使用根目录
-`requirements.txt` 和独立虚拟环境。DBA 先准备专用空 PostgreSQL 数据库、受限 Owner，
+Linux x86-64 平台包内置 Python 3.14。配置 `database.type=pg`，
+保护私有配置，执行 `bash scripts/install_offline.sh --database pg` 核验运行时。根目录
+`requirements.txt` 用于手工构建依赖。DBA 先准备专用空 PostgreSQL 数据库、受限 Owner，
 并核对 `scripts/deploy/0_pg_database_prerequisites.sql`，无需额外账户状态视图。
 详见[部署](docs/deployment_zh.md)、[最小权限](docs/minimum-privileges_zh.md)和
 [原生身份](docs/native-identity_zh.md)。
 
-v5.1.0 核验 PostgreSQL 至迁移 130 的完整链，包含在 119 前执行的 120、
+v5.1.2 核验 PostgreSQL 至迁移 131 的完整链，包含在 119 前执行的 120、
 121 的自有上下文读取、122 的部门可见范围和 123 的任务溯源对象。
-按[迁移](docs/migration_zh.md)从 v5.1.0 升级，并阅读
+按[迁移](docs/migration_zh.md)从 v5.1.1 升级，并阅读
 [任务溯源与分支合并](docs/property-graph-lineage_zh.md)。
 
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_offline.sh --database pg
 bash scripts/install_platform.sh initialize \
-  --database pg --edition community --version 5.1.1 \
+  --database pg --edition community --version 5.1.2 \
   --config "$CX_CONFIG_PATH" \
   --admin-password-file /absolute/path/admin.password
 ./start_web_server.sh start

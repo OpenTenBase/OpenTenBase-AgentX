@@ -1,4 +1,4 @@
-# OpenTenBase AgentX v5.1.1
+# OpenTenBase AgentX v5.1.2
 
 外部 Agent 注册后必须进入持续受管工作：动作前使用相关授权知识与记忆，关键
 节点记录事实，及时保存必要私有记忆，结束提供真实回执。企业运行方必须在可信
@@ -28,27 +28,26 @@ Portal 对话分配平台托管的本地 Agent。
 
 ## 当前版本
 
-v5.1.1 改进管理频道流式处理，将检索得分与证据充分性分开，并在共享问答发布前
+v5.1.2 改进管理频道流式处理，将检索得分与证据充分性分开，并在共享问答发布前
 检查有限的引用与表达规则。这些检查不提供校准正确概率，也不逐句证明事实正确。
 知识/记忆页面采用独立、有界加载，Portal 策略和 Agent 资产导航统一布局，并兼容
 普通 HTTP 下的请求标识生成。配置化来源采集及故障报告草稿仍需独立审核和晋升。
-已验证边界见[发布说明](RELEASE_NOTES_v5.1.1.md)和
+已验证边界见[发布说明](RELEASE_NOTES_v5.1.2.md)和
 [回答质量](docs/answer-quality_zh.md)。
 
 ## 安装与初始化
 
-使用 Python 3.14+ 和 glibc 2.34+ 的受支持 Linux。完整解压并保留 `vendor/`，从包根操作：
+Linux x86-64 平台包内置 Python 3.14 和 PostgreSQL 驱动，要求 glibc 2.34 及以上。保留 `platform-runtime/` 和 `vendor/`，在包根目录操作。
 
 1. 将 `config.example.json` 复制为权限 `0600` 的私有 `config.json`，保持
    `database.type=pg`，填写 PostgreSQL 连接、会话密钥及可选模型配置。
-2. 执行 `bash scripts/install_offline.sh --database pg`，将本产品 PostgreSQL 依赖
-   安装到独立虚拟环境。
+2. 执行 `bash scripts/install_offline.sh --database pg`，核验内置运行时和 PostgreSQL 驱动。
 3. 由 DBA 准备专用空 PostgreSQL 数据库、受限 Owner，并核对
    `scripts/deploy/0_pg_database_prerequisites.sql` 和[最小权限](docs/minimum-privileges_zh.md)。
    无需额外账户状态视图。
 4. 将初始密码写入当前用户拥有、权限 `0600` 或更严格的普通文件，执行
    `bash scripts/install_platform.sh initialize --database pg --edition community
-   --version 5.1.1 --config /absolute/path/config.json --admin-password-file
+   --version 5.1.2 --config /absolute/path/config.json --admin-password-file
    /absolute/path/admin.password`。保持 `pg` 和 `community`，初始密码至少 12 位。
 5. 执行 `./start_web_server.sh start`。Dashboard 为 `/app/`，Portal 为 `/portal`。
    `/api/health` 返回进程身份，`/api/ready` 检查数据库就绪状态。
@@ -59,8 +58,7 @@ v5.1.1 改进管理频道流式处理，将检索得分与证据充分性分开�
 
 ### PostgreSQL 部署
 
-使用 `config.example.json` 和根目录 `requirements.txt`。手工离线安装时，在已激活的
-Python 3.14+ 独立虚拟环境中执行：
+使用 `config.example.json`。内置运行时无需另装 Python 或 pip。以下命令仅适用于自行管理的 Python 3.14+ 独立虚拟环境。
 
 ```bash
 python -m pip install --no-index --find-links vendor -r requirements.txt
@@ -85,7 +83,7 @@ python scripts/verify_deps.py --database pg
 - [安全说明](docs/security_zh.md)与[交付验证](docs/release-signing_zh.md)
 - [原生 Agent 退役与账户状态前置](docs/native-identity_zh.md)
 - [访问 IP 配置与本机恢复](docs/source-ip-access_zh.md)
-- [版本说明](RELEASE_NOTES_v5.1.1.md)
+- [版本说明](RELEASE_NOTES_v5.1.2.md)
 
 模型能力按供应商与模型逐项验证。受控集成继续执行授权、隔离、运行限额及数据库
 审计检查。社区包不包含企业版专属代码和 SQL。人用户自助注册与外部 Agent 注册

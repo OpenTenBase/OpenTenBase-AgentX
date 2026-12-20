@@ -1,9 +1,9 @@
 {
   "schema": "chuanxu-platform-python-runtime/v1",
   "product": "agentx-community",
-  "product_version": "5.1.1",
-  "source_revision": "e27ef3cca8ba61454ac1674ae8669bd4141d7e15",
-  "build_manifest_sha256": "456861d98893c5dcb5ef32c1a4f0e16e04c74741e4b39126ba14729f45b35526",
+  "product_version": "5.1.2",
+  "source_revision": "f11dc1abb14118a7acde5b2ff114eee06ca6bca3",
+  "build_manifest_sha256": "273d37de08080c557cbaf7c098b550afc7c339dbd2a49069c6f0cd97f772b81d",
   "python": "3.14.7",
   "os": "linux",
   "architecture": "x86_64",

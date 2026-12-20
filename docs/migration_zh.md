@@ -1,4 +1,4 @@
-# 迁移指南 v5.1.1
+# 迁移指南 v5.1.2
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -6,9 +6,13 @@
 
 ## 当前合同
 
+**先确认验签工具的版本。** v5.1.1 仅能验证原有的 Ed25519 签名格式。新版受管签名即使只使用 Ed25519，旧工具也会拒绝。若从旧端发起升级，请通过已建立信任的渠道取得兼容签名包，并独立核对验签公钥和文件摘要。升级后再分发并确认受管信任策略，切换到新版验签。缺少可信来源或验签失败时停止升级。
+
+使用 pg 适配器从 v5.1.1 升级到 v5.1.2。分别备份数据库、私有配置和历史密钥，升级后核对 PostgreSQL 迁移账本中的 131。新增策略表不会自动重封装历史数据。退役旧密钥前，先用原密钥验证备份恢复。
+
 从 v5.1.0 升级至 v5.1.1 时，系统核验截至迁移 130 的 PostgreSQL 结构，不重放历史 SQL。
 
-备份已有数据库，用新版安装包执行 `upgrade --from-version 5.1.0` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
+备份已有数据库，用新版安装包执行 `upgrade --from-version 5.1.1` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
 
 从 v5.0.8 升级到 v5.1.0 时，PostgreSQL 应用迁移 130。迁移保存已有模板的初始版本，并为可匹配的 Agent 与申请补录版本引用。升级前备份数据和配置，完成后运行 verify 并核对模板版本与历史绑定。
 
@@ -93,8 +97,8 @@ DBA 负责原生备份与恢复，变更前建立并测试恢复边界。客户�
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.1.1 \
-  --from-version 5.1.0 \
+  --database pg --edition community --version 5.1.2 \
+  --from-version 5.1.1 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -152,10 +156,10 @@ PostgreSQL 在历史状态分区 Task Plan 表没有全局 PLAN_ID 键的情况�
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.1.1 \
+  --database pg --edition community --version 5.1.2 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.1.1 \
+  --database pg --edition community --version 5.1.2 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -165,7 +169,7 @@ bash scripts/install_platform.sh resume \
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.1.1 \
+  --database pg --edition community --version 5.1.2 \
   --config /absolute/path/config.json
 ```
 

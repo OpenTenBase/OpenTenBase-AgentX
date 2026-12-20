@@ -1,4 +1,4 @@
-# OpenTenBase AgentX v5.1.1
+# OpenTenBase AgentX v5.1.2
 
 [简体中文](README_zh.md)
 
@@ -34,33 +34,32 @@ runtimes must adopt organizational policy in their trusted configuration.
 Start with [managed-work protocol](docs/managed-agent-work.md) and root `SKILL.md`;
 these client duties do not imply control of arbitrary off-platform processes.
 
-v5.1.1 improves management-channel stream handling, separates retrieval
+v5.1.2 improves management-channel stream handling, separates retrieval
 scores from evidence sufficiency, and checks bounded citation/expression rules
 before publishing shared answers. These checks do not provide a calibrated
 correctness probability or verify every claim. Knowledge/Memory pages use
 independent bounded loading; Portal policy and Agent asset navigation are
 aligned, including ordinary-HTTP request identifiers. Configured source intake
 and incident-report drafts still require independent review and promotion.
-See [release notes](RELEASE_NOTES_v5.1.1.md) and
+See [release notes](RELEASE_NOTES_v5.1.2.md) and
 [answer quality](docs/answer-quality.md) for the verified boundaries.
 
 ## Install and initialize
 
-Use Python 3.14+ on supported Linux with glibc 2.34+. Extract the complete
-archive, including `vendor/`. Work from its root:
+The Linux x86-64 package includes Python 3.14 and the PostgreSQL driver.
+Use glibc 2.34+ and keep `platform-runtime/` and `vendor/` intact. Work from the package root:
 
 1. Copy `config.example.json` to private `config.json` with mode `0600`.
    Keep `database.type=pg` and fill in PostgreSQL connection fields, session
    secret and optional model settings.
-2. Run `bash scripts/install_offline.sh --database pg`. It installs this
-   product's PostgreSQL dependency profile into a dedicated virtual environment.
+2. Run `bash scripts/install_offline.sh --database pg` to verify the embedded PostgreSQL runtime.
 3. Have the DBA prepare an empty dedicated PostgreSQL database, bounded Owner
    and `scripts/deploy/0_pg_database_prerequisites.sql`. Follow
    [minimum privileges](docs/minimum-privileges.md); no additional account-status
    view is required.
 4. Store the initial password in a current-user-owned regular file, mode `0600`
    or stricter. Run `bash scripts/install_platform.sh initialize --database pg
-   --edition community --version 5.1.1 --config /absolute/path/config.json
+   --edition community --version 5.1.2 --config /absolute/path/config.json
    --admin-password-file /absolute/path/admin.password`. Keep the parameters
    `pg` and `community`. The initial password must be at least 12 characters.
 5. Run `./start_web_server.sh start`. Dashboard: `/app/`; Portal: `/portal`.
@@ -74,8 +73,8 @@ for installation, initialization and startup.
 
 ### PostgreSQL deployment
 
-Use `config.example.json` and the root `requirements.txt`. For manual offline
-installation in an activated Python 3.14+ virtual environment:
+Use `config.example.json`. The embedded runtime needs no system Python or pip.
+The following commands apply only to a separate, manually managed Python 3.14+ virtual environment:
 
 ```bash
 python -m pip install --no-index --find-links vendor -r requirements.txt
@@ -101,7 +100,7 @@ upgrade, verification and private recovery state.
 - [Security](docs/security.md) and [release verification](docs/release-signing.md)
 - [Native Agent offboarding and account-status prerequisites](docs/native-identity.md)
 - [Source IP access and local recovery](docs/source-ip-access.md)
-- [Release notes](RELEASE_NOTES_v5.1.1.md)
+- [Release notes](RELEASE_NOTES_v5.1.2.md)
 
 Model features are verified per provider and model. Controlled integrations keep
 their authorization, isolation, bounded execution and database audit checks.

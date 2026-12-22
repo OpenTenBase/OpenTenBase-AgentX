@@ -1,4 +1,4 @@
-# Migration guide v5.1.2
+# Migration guide v5.1.3
 
 > Installed product: **OpenTenBase AgentX**; supported backends: **pg**; edition: **Community**; license: **Apache-2.0**. Other backends and Enterprise-only capabilities discussed below describe differences; they do not extend this package's scope.
 
@@ -6,13 +6,13 @@
 
 ## Current contract
 
-**Check the verifier version first.** The v5.1.1 verifier accepts the legacy Ed25519 format. It rejects managed signatures even when the only algorithm is Ed25519. For upgrades initiated on the old system, obtain a compatible signed archive through an established trusted channel and independently confirm the public key and archive digest. After upgrading, distribute and confirm the managed trust policy before switching verifiers. Stop if the source cannot be trusted or verification fails.
+Verify the archive digest and signature against the existing trusted policy. Stop if verification fails.
 
-Upgrade from v5.1.1 to v5.1.2 using the pg adapter. Back up the database, private configuration and historical keys separately. Verify PostgreSQL migration 131 in the ledger. Creating the policy tables does not rewrap historical data. Test recovery with the original keys before retiring them.
+Upgrade from v5.1.2 to v5.1.3 using the pg adapter. Back up the database, private configuration and historical keys separately. Verify PostgreSQL migration 131 in the ledger. This upgrade verifies existing records and checksums without replaying SQL. Test recovery with the original keys before retiring them.
 
 Upgrading from v5.1.0 to v5.1.1 verifies the PostgreSQL schema through migration 130 without replaying historical SQL.
 
-Back up the database and run `upgrade --from-version 5.1.1` with the new package before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
+Back up the database and run `upgrade --from-version 5.1.2` with the new package before starting the updated service. Migration 126 preserves the UTC instant of new delegation deadlines across repeated local hours. Existing deadlines retain their recorded local time. Migration 127 reconnects legacy checkpoints to their active branch when their session, workspace and Agent establish ownership.
 
 Upgrading from v5.0.8 to v5.1.0 applies migration 130 on PostgreSQL. The migration snapshots existing templates and binds matching Agents and requests to their initial versions. Back up data and configuration before upgrading. Run verify and check historical bindings before restarting services.
 
@@ -108,8 +108,8 @@ Use the installed package's Python environment and work from its root:
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.1.2 \
-  --from-version 5.1.1 \
+  --database pg --edition community --version 5.1.3 \
+  --from-version 5.1.2 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -187,10 +187,10 @@ checksum, skip a failed fragment or assume an interrupted statement committed.
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.1.2 \
+  --database pg --edition community --version 5.1.3 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.1.2 \
+  --database pg --edition community --version 5.1.3 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -204,7 +204,7 @@ verified, stop and use the database's documented recovery procedure.
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.1.2 \
+  --database pg --edition community --version 5.1.3 \
   --config /absolute/path/config.json
 ```
 

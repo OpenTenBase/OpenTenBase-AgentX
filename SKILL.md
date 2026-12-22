@@ -1,6 +1,6 @@
 # OpenTenBase AgentX / OpenTenBase AgentX
 
-Version: 5.1.2. Package: `OpenTenBase-AgentX`.
+Version: 5.1.3. Package: `OpenTenBase-AgentX`.
 Edition: Community. License: Apache-2.0.
 Supported database keys / 支持的数据库标识: `pg`.
 
@@ -98,9 +98,9 @@ is required. See [deployment](docs/deployment.md),
 [minimum privileges](docs/minimum-privileges.md) and
 [native identity](docs/native-identity.md).
 
-For v5.1.2, verify the complete PostgreSQL chain through migration 131,
+For v5.1.3, verify the complete PostgreSQL chain through migration 131,
 including 120 before 119, 121's own-context reads, 122's department visibility
-and 123's task-lineage objects. Follow the v5.1.1 upgrade
+and 123's task-lineage objects. Follow the v5.1.2 upgrade
 sequence in [migration](docs/migration.md). For Agent workflows, see
 [task lineage and reviewed branch merges](docs/property-graph-lineage.md).
 
@@ -108,7 +108,7 @@ sequence in [migration](docs/migration.md). For Agent workflows, see
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_offline.sh --database pg
 bash scripts/install_platform.sh initialize \
-  --database pg --edition community --version 5.1.2 \
+  --database pg --edition community --version 5.1.3 \
   --config "$CX_CONFIG_PATH" \
   --admin-password-file /absolute/path/admin.password
 ./start_web_server.sh start
@@ -256,16 +256,16 @@ Linux x86-64 平台包内置 Python 3.14。配置 `database.type=pg`，
 详见[部署](docs/deployment_zh.md)、[最小权限](docs/minimum-privileges_zh.md)和
 [原生身份](docs/native-identity_zh.md)。
 
-v5.1.2 核验 PostgreSQL 至迁移 131 的完整链，包含在 119 前执行的 120、
+v5.1.3 核验 PostgreSQL 至迁移 131 的完整链，包含在 119 前执行的 120、
 121 的自有上下文读取、122 的部门可见范围和 123 的任务溯源对象。
-按[迁移](docs/migration_zh.md)从 v5.1.1 升级，并阅读
+按[迁移](docs/migration_zh.md)从 v5.1.2 升级，并阅读
 [任务溯源与分支合并](docs/property-graph-lineage_zh.md)。
 
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_offline.sh --database pg
 bash scripts/install_platform.sh initialize \
-  --database pg --edition community --version 5.1.2 \
+  --database pg --edition community --version 5.1.3 \
   --config "$CX_CONFIG_PATH" \
   --admin-password-file /absolute/path/admin.password
 ./start_web_server.sh start

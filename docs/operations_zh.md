@@ -1,4 +1,4 @@
-# OpenTenBase AgentX v5.1.2 运维与技术说明（中文）
+# OpenTenBase AgentX v5.1.3 运维与技术说明（中文）
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -34,7 +34,7 @@ install -m 600 config.example.json config.json
 # 先填写私有 PostgreSQL 连接及安全配置，再继续。
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_offline.sh --database pg
-bash scripts/install_platform.sh initialize --version 5.1.2 \
+bash scripts/install_platform.sh initialize --version 5.1.3 \
   --database pg --edition community --config "$CX_CONFIG_PATH"
 ./start_web_server.sh start
 ```
@@ -56,7 +56,7 @@ bash scripts/install_platform.sh initialize --version 5.1.2 \
 
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
-bash scripts/install_platform.sh verify --version 5.1.2 \
+bash scripts/install_platform.sh verify --version 5.1.3 \
   --database pg --edition community --config "$CX_CONFIG_PATH"
 ```
 
@@ -73,7 +73,7 @@ v5.0.0 的 102 后新增 103–105。产品身份、APPLIED 校验和、实际�
 
 v5.1.0 核验 PostgreSQL 至 **130** 的完整链，包括在 119 前执行的 120、
 121 的自有上下文读取及其他/伪造/写入拒绝、122 的部门可见范围和 123 的任务溯源对象。
-从 v5.1.1 升级的步骤见[迁移](migration_zh.md)。
+从 v5.1.2 升级的步骤见[迁移](migration_zh.md)。
 
 记录当前产品、数据库、Owner、配置、加密密钥、写入进程和校验和，完成原生备份及恢复
 演练，不能重新初始化已有数据。按[迁移指南](migration_zh.md)执行固定 PostgreSQL /

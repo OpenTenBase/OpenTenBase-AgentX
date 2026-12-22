@@ -6,9 +6,9 @@
   "technical_project": "OpenTenBase-AgentX",
   "database": "PostgreSQL",
   "edition": "Community",
-  "version": "5.1.2",
-  "release_date": "2026-12-20",
-  "source_commit": "f11dc1abb14118a7acde5b2ff114eee06ca6bca3",
+  "version": "5.1.3",
+  "release_date": "2026-12-22",
+  "source_commit": "d24bc95dcd85df2442cce4d681bdd821cb08d427",
   "assets": {
     "opentenbase-mark.png": "cd90ea85f265f23de2b00bedd0fe4bdcf77521e758c658ca046d3841c786460c"
   },

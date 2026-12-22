@@ -1,12 +1,12 @@
 # OpenTenBase AgentX introduction website / 产品介绍网站
 
-Standalone bilingual static website for OpenTenBase AgentX v5.1.2. It covers
-product positioning, core capabilities, external enrollment and managed work,
+Standalone bilingual static website for OpenTenBase AgentX v5.1.3. It covers
+code impact, monitoring, presentation mode, external enrollment and managed work,
 deployment, official GitHub repository links and explicit boundaries.
 There is no product demo, private configuration, account login or analytics.
 
 独立中英文静态网站包含概览、核心能力、Agent 接入、部署与获取四页。
-本版说明版本化加密、签名验核、宿主身份与 PostgreSQL 升级检查。所有软件
+本版说明代码图谱、运行监控、全屏汇报与 PostgreSQL 升级检查。所有软件
 与配套资料入口统一指向 https://github.com/OpenTenBase/OpenTenBase-AgentX 。
 网站不附带软件 ZIP、学习 JSON 或本地下载目录。
 

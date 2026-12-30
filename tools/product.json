@@ -9,7 +9,7 @@
     "NOTICE",
     "README.md",
     "README_zh.md",
-    "RELEASE_NOTES_v5.1.4.md",
+    "RELEASE_NOTES_v5.1.5.md",
     "SKILL.md",
     "build-manifest.json",
     "config.example.json",
@@ -20,6 +20,6 @@
     "start_web_server.sh",
     "web"
   ],
-  "file": "OpenTenBase-AgentX-v5.1.4.zip",
-  "sha256": "bd831d1a369e86054f9cc757f3bb5c427b7f4afa3b5b423a5c037e68014ea51e"
+  "file": "OpenTenBase-AgentX-v5.1.5.zip",
+  "sha256": "9299b8ddeb8cef36bd98dd5cbdae0a1acb7bde57202eb3f2fbb7464320ed762a"
 }

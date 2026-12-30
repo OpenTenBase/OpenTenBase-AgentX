@@ -1,7 +1,7 @@
 # OpenTenBase AgentX introduction website / 产品介绍网站
 
-Standalone bilingual static website for OpenTenBase AgentX v5.1.4. It covers
-working tree bindings, memory revisions, citations, external enrollment and managed work,
+Standalone bilingual static website for OpenTenBase AgentX v5.1.5. It covers
+goal comparisons, memory impact checks, Portal-only Desktop access, external enrollment and managed work,
 deployment, official GitHub repository links and explicit boundaries.
 There is no product demo, private configuration, account login or analytics.
 

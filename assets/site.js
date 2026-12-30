@@ -5,6 +5,7 @@
   function apply() {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
     document.body.classList.toggle('lang-zh', language === 'zh');
+    document.querySelector('header nav').setAttribute('aria-label', language === 'zh' ? '主导航' : 'Primary');
     const button = document.querySelector('[data-language]');
     button.textContent = language === 'zh' ? 'EN' : '中文';
     button.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换到中文');

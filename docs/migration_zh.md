@@ -1,4 +1,4 @@
-# 迁移指南 v5.1.5
+# 迁移指南 v5.1.6
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
@@ -8,11 +8,13 @@
 
 先按现有受信任策略核验软件包摘要和签名。校验失败请停止升级。
 
-使用 pg 适配器从 v5.1.4 升级到 v5.1.5。分别备份数据库、私有配置和历史密钥，升级后核对 PostgreSQL 迁移账本中的 134。本次升级保留历史校验值，执行第 132 至 134 步，依次记录员工私聊轮次、工作树绑定和频道已读。退役旧密钥前，先用原密钥验证备份恢复。
+使用 pg 适配器从 v5.1.5 升级到 v5.1.6。分别备份数据库、私有配置、站点证书和密钥。此次升级不新增 SQL。核对 PostgreSQL 第 132 至 134 步的原始版本、状态和校验值。终点 134 可能由 5.1.4 或 5.1.5 写入，保留历史记录。退役旧密钥前，先用原密钥验证备份恢复。
+
+升级后默认使用 HTTPS。切换前按[部署指南](deployment_zh.md)核对访问地址、证书信任、Desktop 指纹、Agent 接入和健康检查。站点证书校验失败时停止切换。
 
 从 v5.1.0 升级至 v5.1.1 时，系统核验截至迁移 130 的 PostgreSQL 结构，不重放历史 SQL。
 
-备份已有数据库，用新版安装包执行 `upgrade --from-version 5.1.4` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
+备份已有数据库，用新版安装包执行 `upgrade --from-version 5.1.5` 后再启动服务。迁移 126 为新委派保存 UTC 截止时刻，可区分夏令时回拨时重复的本地时间。历史委派沿用原先记录的本地时间。迁移 127 根据原会话、工作区和 Agent 的匹配关系，将缺少分支引用的旧检查点重新关联到活动分支。
 
 从 v5.0.8 升级到 v5.1.0 时，PostgreSQL 应用迁移 130。迁移保存已有模板的初始版本，并为可匹配的 Agent 与申请补录版本引用。升级前备份数据和配置，完成后运行 verify 并核对模板版本与历史绑定。
 
@@ -97,8 +99,8 @@ DBA 负责原生备份与恢复，变更前建立并测试恢复边界。客户�
 
 ```bash
 bash scripts/install_platform.sh upgrade \
-  --database pg --edition community --version 5.1.5 \
-  --from-version 5.1.4 \
+  --database pg --edition community --version 5.1.6 \
+  --from-version 5.1.5 \
   --config /absolute/path/config.json \
   --confirm-database-backup
 ```
@@ -156,10 +158,10 @@ PostgreSQL 在历史状态分区 Task Plan 表没有全局 PLAN_ID 键的情况�
 
 ```bash
 bash scripts/install_platform.sh status \
-  --database pg --edition community --version 5.1.5 \
+  --database pg --edition community --version 5.1.6 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 bash scripts/install_platform.sh resume \
-  --database pg --edition community --version 5.1.5 \
+  --database pg --edition community --version 5.1.6 \
   --config /absolute/path/config.json --run-id YOUR_RECORDED_RUN_ID
 ```
 
@@ -169,7 +171,7 @@ bash scripts/install_platform.sh resume \
 
 ```bash
 bash scripts/install_platform.sh verify \
-  --database pg --edition community --version 5.1.5 \
+  --database pg --edition community --version 5.1.6 \
   --config /absolute/path/config.json
 ```
 

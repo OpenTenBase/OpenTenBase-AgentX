@@ -1,8 +1,23 @@
-# OpenTenBase AgentX v5.1.5 Operations and Technical Documentation
+# OpenTenBase AgentX v5.1.6 Operations and Technical Documentation
 
 > Installed product: **OpenTenBase AgentX**; supported backends: **pg**; edition: **Community**; license: **Apache-2.0**. Other backends and Enterprise-only capabilities discussed below describe differences; they do not extend this package's scope.
 
 [简体中文](operations_zh.md)
+
+## Administrator inspection
+
+Administrators with `platform.manage` can run a read-only inspection from the platform overview. Each process shares results for 30 seconds. The page waits up to eight seconds. A driver may still be working after a timeout. Model and embedding checks only open TCP connections. Check the certificate, listener, database identity and pool before reviewing migrations and indexes.
+
+| Check | PostgreSQL |
+|---|---|
+| Space | Current database |
+| Quota | N/A |
+| Invalid objects | Invalid indexes in public |
+| Search indexes | HNSW, IVFFlat and GIN or GiST on search_vector |
+
+Growth compares two successful samples in one process. Missing matches, denied views and unobservable task retention do not establish that search failed or cleanup ran. Audit retention days describe configuration only. Direct certificates trigger a warning at 30 days remaining. Check proxy certificates at the proxy.
+
+After recovery sign in again and verify identity, permissions, migration history and business records. Test writes and rollback on an isolated copy. Reconcile uncertain submissions against receipts and audit records by request ID before retrying. Inspection performs no repairs, deletion or model generation.
 
 For external Agent operators, adopt [managed work](managed-agent-work.md) in
 trusted runtime configuration. Integration acceptance must cover Knowledge,
@@ -51,7 +66,7 @@ install -m 600 config.example.json config.json
 # Fill in private PostgreSQL connection and security settings before continuing.
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_offline.sh --database pg
-bash scripts/install_platform.sh initialize --version 5.1.5 \
+bash scripts/install_platform.sh initialize --version 5.1.6 \
   --database pg --edition community --config "$CX_CONFIG_PATH"
 ./start_web_server.sh start
 ```
@@ -81,7 +96,7 @@ None alone proves release acceptance. Recheck deployment with:
 
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
-bash scripts/install_platform.sh verify --version 5.1.5 \
+bash scripts/install_platform.sh verify --version 5.1.6 \
   --database pg --edition community --config "$CX_CONFIG_PATH"
 ```
 
@@ -101,7 +116,7 @@ cross-product upgrades.
 
 For v5.1.0, verify the complete PostgreSQL chain through **130**, including
 120 before 119, 121's own-context reads, 122's department visibility and 123's
-lineage objects. Follow the v5.1.4 upgrade sequence in
+lineage objects. Follow the v5.1.5 upgrade sequence in
 [migration](migration.md).
 
 Record the current product, database, Owner, configuration, encryption keys,

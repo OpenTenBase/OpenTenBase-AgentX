@@ -1,8 +1,23 @@
-# OpenTenBase AgentX v5.1.5 运维与技术说明（中文）
+# OpenTenBase AgentX v5.1.6 运维与技术说明（中文）
 
 > 当前软件包：**OpenTenBase AgentX**；支持底座：**pg**；版本类别：**Community**；许可：**Apache-2.0**。文中其他底座及企业专属能力用于说明差异，不表示此包包含或支持这些能力。
 
 [English](operations.md)
+
+## 管理员巡检
+
+具备 `platform.manage` 权限的管理员在平台配置的运行概览中发起只读巡检。单进程复用最近 30 秒的结果。页面最多等待 8 秒，超时后底层检查可能尚未结束。模型和向量服务只检查 TCP 连接，不能证明认证或推理可用。请先核对站点证书、监听地址、数据库身份和连接池，再看迁移账本及索引。
+
+| 检查项 | PostgreSQL |
+|---|---|
+| 空间变化 | 当前数据库大小 |
+| 配额 | 不适用 |
+| 无效对象 | public 下失效索引 |
+| 检索索引 | HNSW、IVFFlat 和 search_vector 上的 GIN、GiST |
+
+容量变化来自同一进程两次有效采样。未发现匹配索引、无权读视图、无可观察的任务保留策略时，不据此判定功能不可用或数据已清理。审计保留天数只反映配置。证书剩余不足或等于 30 天时提醒，代理证书由代理侧检查。
+
+故障恢复后重新登录，复核目标身份、权限、迁移终点和业务记录。先在隔离副本验证读写与回滚。提交结果未知时先按请求编号核对回执和审计，禁止盲目重发。巡检本身不修复对象、删除数据或发起模型请求。
 
 外部 Agent 运行方须将[受管工作规约](managed-agent-work_zh.md)纳入可信配置。
 接入验收检查知识、记忆及所需工作回执，不能只检查注册成功；企业运行方需将
@@ -34,7 +49,7 @@ install -m 600 config.example.json config.json
 # 先填写私有 PostgreSQL 连接及安全配置，再继续。
 export CX_CONFIG_PATH=/absolute/path/config.json
 bash scripts/install_offline.sh --database pg
-bash scripts/install_platform.sh initialize --version 5.1.5 \
+bash scripts/install_platform.sh initialize --version 5.1.6 \
   --database pg --edition community --config "$CX_CONFIG_PATH"
 ./start_web_server.sh start
 ```
@@ -56,7 +71,7 @@ bash scripts/install_platform.sh initialize --version 5.1.5 \
 
 ```bash
 export CX_CONFIG_PATH=/absolute/path/config.json
-bash scripts/install_platform.sh verify --version 5.1.5 \
+bash scripts/install_platform.sh verify --version 5.1.6 \
   --database pg --edition community --config "$CX_CONFIG_PATH"
 ```
 
@@ -73,7 +88,7 @@ v5.0.0 的 102 后新增 103–105。产品身份、APPLIED 校验和、实际�
 
 v5.1.0 核验 PostgreSQL 至 **130** 的完整链，包括在 119 前执行的 120、
 121 的自有上下文读取及其他/伪造/写入拒绝、122 的部门可见范围和 123 的任务溯源对象。
-从 v5.1.4 升级的步骤见[迁移](migration_zh.md)。
+从 v5.1.5 升级的步骤见[迁移](migration_zh.md)。
 
 记录当前产品、数据库、Owner、配置、加密密钥、写入进程和校验和，完成原生备份及恢复
 演练，不能重新初始化已有数据。按[迁移指南](migration_zh.md)执行固定 PostgreSQL /
